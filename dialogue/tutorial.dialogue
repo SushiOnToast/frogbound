@@ -13,4 +13,9 @@ someone: You're still tired silly, move around a bit! (tip: use WASD to move)
 $> movement_tutorial()
 someone: Great! How do you feel now?
 freg: Eh, I suppose I'm awake now.
+someone: It'll do... [shake]NOW LISTEN UP[/shake]
+someone: The villagers have been complaining about [wave]strange noises[/wave] coming from this field.
+someone: As the frog guardian, you're here to take care of these pests!
+freg: [wave]ughhhh[/wave], can't I just go home and eat sushi? 
+someone: shhhhh, speaking of pests...
 => END
