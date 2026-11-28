@@ -1,9 +1,12 @@
 ~ start
+$> emote_character(player, "sleepy")
 someone: [wave]Psst...[/wave]
 someone: [wave]Heeeeyyy, wake up buddy...[/wave]
 someone: Hello??
+$> emote_character(player, "shocked")
 someone: [shake]WAKE UPPPP[/shake]
-$> move_player_above(false)
+$> emote_character(player)
+$> spotlight_player(false)
 freg: [wave][speed=0.35]gahhhhhhhh[/speed=0.35][/wave]
 freg: [wave][speed=0.35]mmmmm sushi raining out of the skyyy[/speed=0.35][/wave]
 someone: You're still tired silly, move around a bit! (tip: use WASD to move)

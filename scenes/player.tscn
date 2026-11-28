@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://t1fg7vkpembw" path="res://scripts/player/player.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://fa0urx4dfj60" path="res://assets/player/Walk.png" id="3_qhqgy"]
 [ext_resource type="FontFile" uid="uid://drlwv0nfthp5t" path="res://assets/fonts/Pixelify_Sans/static/PixelifySans-Bold.ttf" id="4_health"]
+[ext_resource type="PackedScene" uid="uid://b7bnvndik87wp" path="res://scenes/UI/emote.tscn" id="5_qlg0r"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g2els"]
 atlas = ExtResource("1_3vyb7")
@@ -198,9 +199,8 @@ script = ExtResource("1_g2els")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1690624140]
 sprite_frames = SubResource("SpriteFrames_4qexx")
-animation = &"walk_up"
+animation = &"idle_down"
 autoplay = "idle_down"
-frame_progress = 0.2548778
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1749427081]
 position = Vector2(0.5, 1)
@@ -228,3 +228,6 @@ theme_override_constants/shadow_offset_y = 2
 theme_override_fonts/font = ExtResource("4_health")
 theme_override_font_sizes/font_size = 16
 text = "100 / 100"
+
+[node name="Emote" parent="." unique_id=1012085673 instance=ExtResource("5_qlg0r")]
+position = Vector2(0, -12)

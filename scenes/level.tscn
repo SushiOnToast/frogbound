@@ -2706,7 +2706,7 @@ LMB/SPACE to shoot"
 horizontal_alignment = 2
 
 [node name="Cover" type="ColorRect" parent="CanvasLayer" unique_id=2052536755]
-modulate = Color(1, 1, 1, 0)
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b7bnvndik87wp"]
+
+[ext_resource type="Script" uid="uid://4qbk0om35bc0" path="res://scripts/UI/emote.gd" id="1_f23ff"]
+[ext_resource type="Texture2D" uid="uid://o0oq4kkjkreg" path="res://assets/dialogue/emotes/placeholder.png" id="1_pffho"]
+
+[node name="Emote" type="Sprite2D" unique_id=1012085673]
+texture = ExtResource("1_pffho")
+script = ExtResource("1_f23ff")

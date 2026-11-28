@@ -12,7 +12,7 @@ signal end_cutscene
 func _ready() -> void:
 	Game.cutscene_playing = true
 	player.cutscene_freeze = true
-	move_player_above(true)
+	spotlight_player(true)
 	start_cutscene.emit()
 	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
 	DialogueManager.show_dialogue_balloon(
@@ -21,9 +21,11 @@ func _ready() -> void:
 		[self]
 	)
 
-func move_player_above(above: bool):
-	var camera: Camera2D = player.get_node("Camera2D")
+func emote_character(character: CharacterBody2D, emote:= "none", time=-1):
+	if character.has_node("Emote"):
+		character.get_node("Emote").set_emote(emote, time)
 	
+func spotlight_player(above: bool):
 	if above:
 		map.modulate = Color.BLACK
 	else:
