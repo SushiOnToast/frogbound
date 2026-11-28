@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://bd3k7gklaucuh" path="res://scripts/miscellaneous/wave_manager.gd" id="11_t1rx8"]
 [ext_resource type="FontFile" uid="uid://drlwv0nfthp5t" path="res://assets/fonts/Pixelify_Sans/static/PixelifySans-Bold.ttf" id="12_8iemx"]
 [ext_resource type="AudioStream" uid="uid://cmye4dc5im51i" path="res://assets/music/burgers.ogg" id="13_64w2a"]
+[ext_resource type="Texture2D" uid="uid://c4in8o7kpfmbu" path="res://assets/UI/nine_path_panel.png" id="14_wc255"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_olg7q"]
 texture = ExtResource("1_ppgk2")
@@ -2713,6 +2714,30 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
+
+[node name="NinePatchRect" type="NinePatchRect" parent="CanvasLayer" unique_id=1913465760]
+visible = false
+offset_left = 308.0
+offset_top = -62.0
+offset_right = 443.5
+offset_bottom = -31.25
+scale = Vector2(4, 4)
+texture = ExtResource("14_wc255")
+patch_margin_left = 6
+patch_margin_top = 6
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer" unique_id=1452244772]
+visible = false
+offset_left = 452.0
+offset_top = 15.0
+offset_right = 922.0
+offset_bottom = 50.333374
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("12_8iemx")
+theme_override_font_sizes/normal_font_size = 16
+text = "OBJECTIVE: DEFEAT THE MONSTERS"
 
 [node name="Overlay" type="CanvasLayer" parent="." unique_id=305970078]
 layer = 10

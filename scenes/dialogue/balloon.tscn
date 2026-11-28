@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/nodes/responses_menu/dialogue_responses_menu.gd" id="3_72ixx"]
 [ext_resource type="FontFile" uid="uid://drlwv0nfthp5t" path="res://assets/fonts/Pixelify_Sans/static/PixelifySans-Bold.ttf" id="3_onvhc"]
 [ext_resource type="FontFile" uid="uid://1qqtaviv0niv" path="res://assets/fonts/Pixelify_Sans/PixelifySans-VariableFont_wght.ttf" id="4_t5syq"]
+[ext_resource type="Texture2D" uid="uid://dedxlfosvqqi3" path="res://assets/UI/Arrow.png" id="6_2ww5d"]
 
 [sub_resource type="Animation" id="Animation_nlsx6"]
 length = 0.001
@@ -144,13 +145,19 @@ theme_override_font_sizes/normal_font_size = 24
 text = "Dialogue..."
 
 [node name="Control" type="Control" parent="Balloon/MarginContainer/PanelContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=418507161]
-custom_minimum_size = Vector2(20, 10)
+custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
 size_flags_vertical = 8
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -25)
 
-[node name="Progress" type="Polygon2D" parent="Balloon/MarginContainer/PanelContainer/VBoxContainer/MarginContainer/HBoxContainer/Control" unique_id=2091292889]
+[node name="Progress" type="TextureRect" parent="Balloon/MarginContainer/PanelContainer/VBoxContainer/MarginContainer/HBoxContainer/Control" unique_id=73759311]
 unique_name_in_owner = true
-polygon = PackedVector2Array(0, 0, 10, 10, 20, 0)
+layout_mode = 0
+offset_left = -27.0
+offset_right = 24.0
+offset_bottom = 51.0
+texture = ExtResource("6_2ww5d")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Balloon/MarginContainer/PanelContainer/VBoxContainer/MarginContainer/HBoxContainer/Control" unique_id=1602634471]
 libraries/ = SubResource("AnimationLibrary_1337t")

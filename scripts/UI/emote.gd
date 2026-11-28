@@ -4,6 +4,7 @@ extends Sprite2D
 const EMOTE_MAP = {
 	"sleepy": "res://assets/dialogue/emotes/sleepy.png",
 	"shocked": "res://assets/dialogue/emotes/shock.png",
+	"dreamy": "res://assets/dialogue/emotes/dreamy.png"
 }
 
 var home_position: Vector2
@@ -25,7 +26,10 @@ func _process(delta: float):
 	match current_emote:
 		"sleepy":
 			position.y = home_position.y - round((sin(elapsed * 3.0) + 1.0) / 2.0)
-
+		
+		"dreamy":
+			position.y = home_position.y - round((sin(elapsed * 3.0) + 1.0) / 2.0)
+			
 		"shocked":
 			if shake_index < shake_offsets.size():
 				shake_timer += delta

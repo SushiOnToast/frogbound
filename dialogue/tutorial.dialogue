@@ -8,7 +8,7 @@ someone: [shake]WAKE UPPPP[/shake]
 $> emote_character(player)
 $> spotlight_player(false)
 freg: [wave][speed=0.35]gahhhhhhhh[/speed=0.35][/wave]
-freg: [wave][speed=0.35]mmmmm sushi raining out of the skyyy[/speed=0.35][/wave]
+freg: [wave][speed=0.35]mmmmm its raining sushiiii[/speed=0.35][/wave]
 someone: You're still tired silly, move around a bit! (tip: use WASD to move)
 $> movement_tutorial()
 someone: Great! How do you feel now?
