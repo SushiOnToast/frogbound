@@ -2,6 +2,11 @@
 
 [ext_resource type="Texture2D" uid="uid://bvv3t2v6ernnd" path="res://assets/mobs/Lizard2.png" id="1_4qrxi"]
 [ext_resource type="Script" uid="uid://c1mgi1b4kyj30" path="res://scripts/mobs/lizard.gd" id="1_eawkj"]
+[ext_resource type="PackedScene" uid="uid://b7bnvndik87wp" path="res://scenes/UI/emote.tscn" id="3_h2rvi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aym5s"]
+atlas = ExtResource("1_4qrxi")
+region = Rect2(0, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lhscj"]
 atlas = ExtResource("1_4qrxi")
@@ -69,6 +74,14 @@ region = Rect2(16, 48, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_cn4oy"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aym5s")
+}],
+"loop": 1,
+"name": &"cutscene_idle",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_lhscj")
@@ -151,9 +164,8 @@ script = ExtResource("1_eawkj")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1591814021]
 sprite_frames = SubResource("SpriteFrames_cn4oy")
-animation = &"up"
-autoplay = "down"
-frame_progress = 0.29722905
+animation = &"cutscene_idle"
+autoplay = "cutscene_idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=196941971]
 position = Vector2(0, 2)
@@ -168,7 +180,9 @@ shape = SubResource("CircleShape2D_eawkj")
 
 [node name="DamageTimer" type="Timer" parent="." unique_id=726116193]
 wait_time = 0.62
-autostart = false
+
+[node name="Emote" parent="." unique_id=1012085673 instance=ExtResource("3_h2rvi")]
+position = Vector2(2, -10)
 
 [connection signal="body_entered" from="AttackArea" to="." method="_on_attack_area_body_entered"]
 [connection signal="body_exited" from="AttackArea" to="." method="_on_attack_area_body_exited"]

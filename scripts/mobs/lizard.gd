@@ -4,6 +4,7 @@ extends Enemy
 
 @export var stop_distance: float = 12.0
 var target_player: Node2D = null
+var cutscene_freeze = false
 
 const DAMAGE = 10.0
 const DAMAGE_INTERVAL := 0.62
@@ -23,6 +24,9 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if cutscene_freeze:
+		return
+		
 	if not is_instance_valid(player):
 		return
 

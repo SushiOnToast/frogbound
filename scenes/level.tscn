@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bfpgsnvw57dk8" path="res://scenes/player.tscn" id="6_2r41h"]
 [ext_resource type="Script" uid="uid://d0ioa4jvoque5" path="res://scripts/player/player_camera.gd" id="7_klq6b"]
 [ext_resource type="Script" uid="uid://c14nrt0ujjpk8" path="res://scripts/mobs/enemies.gd" id="8_8c41q"]
+[ext_resource type="PackedScene" uid="uid://b0p256u081kfh" path="res://scenes/mobs/lizard.tscn" id="10_arp2o"]
 [ext_resource type="FontFile" uid="uid://mytkj34t7sh4" path="res://assets/fonts/karmatic-arcade/ka1.ttf" id="10_olg7q"]
 [ext_resource type="Script" uid="uid://sgk33wpbiut6" path="res://scripts/UI/screen_details.gd" id="10_t1rx8"]
 [ext_resource type="Script" uid="uid://bd3k7gklaucuh" path="res://scripts/miscellaneous/wave_manager.gd" id="11_t1rx8"]
@@ -2647,10 +2648,11 @@ position_smoothing_enabled = true
 position_smoothing_speed = 2.5
 script = ExtResource("7_klq6b")
 
-[node name="Enemies" type="Node2D" parent="." unique_id=583297419 node_paths=PackedStringArray("player", "projectileNode")]
+[node name="Enemies" type="Node2D" parent="." unique_id=583297419]
 script = ExtResource("8_8c41q")
-player = NodePath("../Player")
-projectileNode = NodePath("../Projectiles")
+
+[node name="Lizard" parent="Enemies" unique_id=687837315 instance=ExtResource("10_arp2o")]
+position = Vector2(117, -260)
 
 [node name="Projectiles" type="Node2D" parent="." unique_id=779006564]
 
