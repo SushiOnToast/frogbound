@@ -11,28 +11,11 @@ const MAX_HEALTH = 100
 
 const HEART_HP := 10
 const HEART_COUNT := MAX_HEALTH / HEART_HP
-const HEART_SIZE := Vector2(27, 24)
-const HEART_FULL_COLOR := Color(0.93, 0.11, 0.09)
-const HEART_OUTLINE_COLOR := Color(0.42, 0.03, 0.03)
-const HEART_HIGHLIGHT_COLOR := Color(1.0, 0.85, 0.82)
-const HEART_EMPTY_COLOR := Color(0.32, 0.32, 0.35)
-const HEART_EMPTY_OUTLINE_COLOR := Color(0.14, 0.14, 0.16)
+const HEART_SIZE := Vector2(32, 32)
 
-const HEART_PIXELS: Array[String] = [
-	".ORRORRO.",
-	"ORWRRRRRO",
-	"ORRRRRRRO",
-	"ORRRRRRRO",
-	".ORRRRRO.",
-	"..ORRRO..",
-	"...ORO...",
-	"....O....",
-]
-const HEART_PIXEL_SCALE := 3
-
-var _heart_full_texture: Texture2D
-var _heart_half_texture: Texture2D
-var _heart_empty_texture: Texture2D
+const HEART_FULL_TEXTURE = preload("res://assets/ui/hearts/heart_full.png")
+const HEART_HALF_TEXTURE = preload("res://assets/ui/hearts/heart_half.png")
+const HEART_EMPTY_TEXTURE = preload("res://assets/ui/hearts/heart_empty.png")
 
 # Below this health the hearts pulse red so low health is obvious.
 const LOW_HEALTH := 30
@@ -48,33 +31,8 @@ var _hearts: Array[TextureRect] = []
 
 func _ready() -> void:
 	add_to_group("player")
-	_heart_full_texture = _make_heart_texture(true, false)
-	_heart_half_texture = _make_heart_texture(true, true)
-	_heart_empty_texture = _make_heart_texture(false, false)
 	_build_hearts()
 	_update_health_ui()
-
-static func _make_heart_texture(filled: bool, half: bool) -> Texture2D:
-	var w := 9 * HEART_PIXEL_SCALE
-	var h := 8 * HEART_PIXEL_SCALE
-	var img := Image.create(w, h, false, Image.FORMAT_RGBA8)
-	for gy in 8:
-		for gx in 9:
-			var cell: String = HEART_PIXELS[gy][gx]
-			if cell == ".":
-				continue
-			var use_filled := filled and (not half or gx < 5)
-			var col: Color
-			if cell == "O":
-				col = HEART_OUTLINE_COLOR if use_filled else HEART_EMPTY_OUTLINE_COLOR
-			elif cell == "W":
-				col = HEART_HIGHLIGHT_COLOR if use_filled else HEART_EMPTY_COLOR
-			else:  # "R"
-				col = HEART_FULL_COLOR if use_filled else HEART_EMPTY_COLOR
-			for py in HEART_PIXEL_SCALE:
-				for px in HEART_PIXEL_SCALE:
-					img.set_pixel(gx * HEART_PIXEL_SCALE + px, gy * HEART_PIXEL_SCALE + py, col)
-	return ImageTexture.create_from_image(img)
 
 static func movement_input() -> Vector2:
 	var direction: Vector2 = Input.get_vector("left", "right", "up", "down")
@@ -147,30 +105,35 @@ func heal(amount: int) -> void:
 func _build_hearts() -> void:
 	if hearts_bar == null:
 		return
+
 	for i in HEART_COUNT:
 		var heart := TextureRect.new()
-		heart.texture = _heart_full_texture
+		heart.texture = HEART_FULL_TEXTURE
 		heart.custom_minimum_size = HEART_SIZE
 		heart.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		heart.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		hearts_bar.add_child(heart)
 		_hearts.append(heart)
+
 	_update_hearts()
 
 
 func _update_hearts() -> void:
 	if _hearts.is_empty():
 		return
+
 	var hp := int(round(_displayed_health / 5.0)) * 5
+
 	for i in _hearts.size():
 		var heart_hp := hp - i * HEART_HP
 		var heart := _hearts[i]
+
 		if heart_hp >= HEART_HP:
-			heart.texture = _heart_full_texture
+			heart.texture = HEART_FULL_TEXTURE
 		elif heart_hp >= HEART_HP / 2:
-			heart.texture = _heart_half_texture
+			heart.texture = HEART_HALF_TEXTURE
 		else:
-			heart.texture = _heart_empty_texture
+			heart.texture = HEART_EMPTY_TEXTURE
 
 
 func _animate_hearts_to(target: int) -> void:

@@ -77,7 +77,7 @@ func movement_tutorial():
 	var previous_position = player.global_position
 	var distance_travelled = 0.0
 
-	while distance_travelled < 500.0:
+	while distance_travelled < 350.0:
 		await get_tree().process_frame
 
 		var current_position = player.global_position
