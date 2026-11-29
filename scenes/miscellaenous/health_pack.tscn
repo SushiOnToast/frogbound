@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://4mduqjg58asd"]
 
 [ext_resource type="Script" uid="uid://br63mu1uhxraq" path="res://scripts/miscellaneous/health_pack.gd" id="1_hp"]
-[ext_resource type="Texture2D" uid="uid://chedhjcfu1k04" path="res://assets/miscellaneous/health_pack.png" id="2_hp"]
+[ext_resource type="Texture2D" uid="uid://bhkws18bvre0u" path="res://assets/miscellaneous/sushi.png" id="2_lyxgv"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hp"]
 
@@ -11,8 +11,8 @@ collision_mask = 2
 script = ExtResource("1_hp")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1148347349]
-scale = Vector2(2, 2)
-texture = ExtResource("2_hp")
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_lyxgv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=10988857]
 shape = SubResource("CircleShape2D_hp")
