@@ -2623,6 +2623,7 @@ sources/2 = SubResource("TileSetAtlasSource_82cfe")
 
 [node name="Level" type="Node2D" unique_id=1836003705]
 script = ExtResource("1_fpun6")
+lizard_scene = ExtResource("10_arp2o")
 metadata/_edit_vertical_guides_ = [-560.0]
 metadata/_edit_horizontal_guides_ = [-519.0, -477.0, -464.0]
 

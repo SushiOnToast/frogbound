@@ -23,5 +23,18 @@ $> fighting_tutorial()
 someone: Look's like work's about to start, move your mouse in the direction you want to shoot and click to shoot!
 $> pan_to("player")
 $> fighting_tutorial(2)
-someone: Good job!!
+$> player.show_health(false)
+freg: Whew, seems like a relatively easy job, wonder why there were so many complaints
+$> fighting_tutorial(3)
+someone: Oh... I forgot to mention that they've been rumoured to bounce back harder every time...
+$> pan_to("player")
+freg: ...
+someone: Well, I'll leave you to it. Good luck lil fella!
+someone: See you on the other side!
+freg: wha-
+freg: don't just leave me...
+freg: [shake]HEY! WHO EVEN ARE YOU?!?[/shake]
+freg: Oh well, guess I gotta get to work...
+$> fighting_tutorial(4)
+$> player.show_health(false)
 => END

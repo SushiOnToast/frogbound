@@ -47,8 +47,11 @@ func animate_sprite(anim: String, direction: Vector2) -> void:
 		suffix = "down" if direction.y > 0 else "up"
 	animated_sprite_2d.play("%s_%s" % [anim, suffix])
 
-func show_health():
-	canvas_layer.show()
+func show_health(show:=true):
+	if show:
+		canvas_layer.show()
+	else:
+		canvas_layer.hide()
 
 func _physics_process(_delta: float) -> void:
 	if cutscene_freeze:
