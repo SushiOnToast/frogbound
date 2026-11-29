@@ -12,6 +12,7 @@ signal died
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
 var health: float
+var cutscene_freeze = false
 
 
 func _ready() -> void:

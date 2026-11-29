@@ -69,9 +69,10 @@ func random_spawn_pos() -> Vector2:
 	return pos
 
 func _on_enemy_died(id: String) -> void:
-	Game.add_score(Game.points_for(id))
-	alive -= 1
-	_check_wave_done()
+	if not Game.cutscene_playing:
+		Game.add_score(Game.points_for(id))
+		alive -= 1
+		_check_wave_done()
 
 func _check_wave_done() -> void:
 	if alive > 0 or spawning or between_waves:

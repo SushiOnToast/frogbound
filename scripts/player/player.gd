@@ -198,4 +198,7 @@ func _update_healthbar_pulse() -> void:
 		hearts_bar.self_modulate = Color.WHITE
 	
 func die() -> void:
-	Game.game_over()
+	if not Game.cutscene_playing:
+		Game.game_over()
+	else:
+		print("hello")

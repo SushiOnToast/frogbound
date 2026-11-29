@@ -1,7 +1,12 @@
 extends Node2D
 
+@onready var player: CharacterBody2D = $"../Player"
+
+var enemies = []
+
 func _ready() -> void:
-	var enemies = get_children()
+	enemies = get_children()
 	
 	for enemy in enemies:
 		enemy.cutscene_freeze = true
+		enemy.player = player

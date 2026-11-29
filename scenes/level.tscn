@@ -2652,7 +2652,7 @@ script = ExtResource("7_klq6b")
 script = ExtResource("8_8c41q")
 
 [node name="Lizard" parent="Enemies" unique_id=687837315 instance=ExtResource("10_arp2o")]
-position = Vector2(117, -260)
+position = Vector2(160, -297)
 
 [node name="Projectiles" type="Node2D" parent="." unique_id=779006564]
 
@@ -2747,6 +2747,10 @@ layer = 10
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=965330444]
 stream = ExtResource("13_64w2a")
 volume_db = -33.761
+
+[node name="CutsceneCamera" type="Camera2D" parent="." unique_id=1516240526]
+enabled = false
+zoom = Vector2(4, 4)
 
 [connection signal="end_cutscene" from="." to="CanvasLayer" method="_on_level_end_cutscene"]
 [connection signal="start_cutscene" from="." to="CanvasLayer" method="_on_level_start_cutscene"]

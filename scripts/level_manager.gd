@@ -7,7 +7,9 @@ signal end_cutscene
 @onready var player: CharacterBody2D = $Player
 @onready var overlay: CanvasLayer = $Overlay
 @onready var map: Node2D = $map
-
+@onready var cutscene_camera: Camera2D = $CutsceneCamera
+@onready var player_camera: Camera2D = $Player/Camera2D
+@onready var enemies: Node2D = $Enemies
 
 func _ready() -> void:
 	Game.cutscene_playing = true
@@ -24,7 +26,41 @@ func _ready() -> void:
 func emote_character(character: CharacterBody2D, emote:= "none", time=-1):
 	if character.has_node("Emote"):
 		character.get_node("Emote").set_emote(emote, time)
-	
+
+func switch_cutscene_cam(to_player := true):
+	if to_player:
+		player_camera.enabled = true
+		cutscene_camera.enabled = false
+	else:
+		cutscene_camera.global_position = player_camera.global_position
+		player_camera.enabled = false
+		cutscene_camera.enabled = true	
+
+func pan_to(obj: String):
+	var target: Node2D
+	if obj == "player":
+		target = player
+	elif obj == "enemy":
+		enemies.visible = true
+		target = enemies.enemies[0] if len(enemies.enemies) > 0 else null
+		
+	if target:
+		if obj == "enemy":
+			switch_cutscene_cam(false)
+		var tween = create_tween()
+		tween.tween_property(
+			cutscene_camera,
+			"global_position",
+			target.global_position,
+			1.5
+		).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+		await tween.finished
+		
+		if obj == "player":
+			switch_cutscene_cam()
+		
+
 func spotlight_player(above: bool):
 	if above:
 		map.modulate = Color.BLACK
@@ -50,6 +86,24 @@ func movement_tutorial():
 
 	player.cutscene_freeze = true
 	player.animate_sprite("idle", Vector2.DOWN)
+	
+func fighting_tutorial(part := 1):
+	if part == 1:
+		var lizard = enemies.enemies[0]
+		lizard.animated_sprite_2d.play("turn")
+		await lizard.animated_sprite_2d.animation_finished
+		await get_tree().create_timer(0.2).timeout
+		emote_character(lizard, "angry")
+	if part == 2:
+		var lizard = enemies.enemies[0]
+		emote_character(lizard)
+		
+		player.cutscene_freeze = false
+		player.show_health()
+		
+		lizard.cutscene_freeze = false
+		
+		await lizard.died
 
 func _on_dialogue_ended(_resource: DialogueResource) -> void:
 	Game.cutscene_playing = false
