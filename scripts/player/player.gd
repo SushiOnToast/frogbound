@@ -1,9 +1,12 @@
 extends CharacterBody2D
 
+signal player_died
+
 @onready var animated_sprite_2d = $AnimatedSprite2D
 @onready var hearts_bar = $CanvasLayer/HeartsBar
 @onready var health_label = $CanvasLayer/HealthLabel
 @onready var canvas_layer: CanvasLayer = $CanvasLayer
+@onready var emote: Sprite2D = $Emote
 
 var cutscene_freeze = false
 
@@ -163,8 +166,66 @@ func _update_healthbar_pulse() -> void:
 	else:
 		hearts_bar.self_modulate = Color.WHITE
 	
+
+func play_death_animation() -> void:
+	cutscene_freeze = true
+	velocity = Vector2.ZERO
+
+	var original_position: Vector2 = animated_sprite_2d.position
+	var original_scale: Vector2 = animated_sprite_2d.scale
+
+	animated_sprite_2d.play("idle_down")
+	await get_tree().create_timer(0.35).timeout
+
+	var shake_duration := 0.7
+	var elapsed := 0.0
+	var direction := 1.0
+
+	while elapsed < shake_duration:
+		var progress := elapsed / shake_duration
+		var intensity := lerpf(1.0, 1.0, progress)
+
+		animated_sprite_2d.position = original_position + Vector2(
+			direction * intensity,
+			0.0
+		)
+
+		direction *= -1.0
+
+		var frequency := lerpf(0.06, 0.025, progress)
+		await get_tree().create_timer(frequency).timeout
+		elapsed += frequency
+
+	animated_sprite_2d.position = original_position
+
+	await get_tree().create_timer(0.25).timeout
+
+	animated_sprite_2d.play("dead")
+
+	var squash := create_tween()
+	squash.tween_property(
+		animated_sprite_2d,
+		"scale",
+		Vector2(original_scale.x * 1.2, original_scale.y * 0.8),
+		0.12
+	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+	squash.tween_property(
+		animated_sprite_2d,
+		"scale",
+		original_scale,
+		0.2
+	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+	await get_tree().create_timer(0.5).timeout
+	await emote.set_emote("dead")
+
+		
+
 func die() -> void:
+	player_died.emit()
 	if not Game.cutscene_playing:
 		Game.game_over()
 	else:
 		print("hello")
+		

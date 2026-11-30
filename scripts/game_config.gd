@@ -109,7 +109,7 @@ func game_over() -> void:
 	else:
 		is_new_high_score = false
 		
-	get_tree().change_scene_to_file.call_deferred(GAME_OVER_SCENE)
+	#get_tree().change_scene_to_file.call_deferred(GAME_OVER_SCENE)
 
 
 func to_menu() -> void:

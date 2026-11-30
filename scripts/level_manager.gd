@@ -14,12 +14,15 @@ signal end_cutscene
 @onready var player_camera: Camera2D = $Player/Camera2D
 @onready var enemies: Node2D = $Enemies
 
+@onready var game_over_marker: Marker2D = $GameOverMarker
+
 var dialogue_balloon: Node
 
 var cutscene_finished := false
 var active_tween: Tween
 
 func _ready() -> void:
+	player.player_died.connect(_on_player_died)
 	if not Game.tutorial_complete:
 		start_tutorial()
 	else:
@@ -29,7 +32,11 @@ func start_tutorial():
 	Game.cutscene_playing = true
 	lock_player()
 	enemies.visible = false
+	
 	spotlight_player(true)
+	cutscene_camera.limit_enabled = true
+	cutscene_camera.zoom = Vector2(4.0, 4.0)
+	
 	start_cutscene.emit()
 	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
 	dialogue_balloon = DialogueManager.show_dialogue_balloon(
@@ -222,3 +229,10 @@ func manage_end_cutscene():
 
 func _on_skip_tutorial_button_pressed() -> void:
 	manage_end_cutscene()
+	
+func _on_player_died() -> void:
+	spotlight_player(true)
+	player.show_health(false)
+	await player.play_death_animation()
+	
+	get_tree().change_scene_to_file.call_deferred(Game.GAME_OVER_SCENE)

@@ -14,6 +14,9 @@ var alive := 0
 var spawning := false
 var between_waves := false
 
+func _ready() -> void:
+	player.player_died.connect(_on_player_died)
+
 func _on_canvas_layer_start_game() -> void:
 	audio_stream_player.play()
 	Game.reset()
@@ -50,6 +53,9 @@ func start_next_wave() -> void:
 	_check_wave_done()
 
 func spawn_enemy(id: String) -> void:
+	if Game.state != Game.State.PLAYING:
+		return
+		
 	var enemy = load(Game.scene_for(id)).instantiate()
 	enemy.global_position = random_spawn_pos()
 	enemy.player = player
@@ -69,12 +75,18 @@ func random_spawn_pos() -> Vector2:
 	return pos
 
 func _on_enemy_died(id: String) -> void:
+	if Game.state != Game.State.PLAYING:
+		return
+	
 	if not Game.cutscene_playing:
 		Game.add_score(Game.points_for(id))
 		alive -= 1
 		_check_wave_done()
 
 func _check_wave_done() -> void:
+	if Game.state != Game.State.PLAYING:
+		return
+	
 	if alive > 0 or spawning or between_waves:
 		return
 	Sfx.play_wave_clear()
@@ -87,3 +99,13 @@ func _check_wave_done() -> void:
 func _wait_until_playing() -> void:
 	while is_inside_tree() and Game.state != Game.State.PLAYING:
 		await Game.state_changed
+		
+func _on_player_died() -> void:
+	spawning = false
+	between_waves = false
+	
+	for enemy in get_children():
+		if enemy is Enemy:
+			enemy.queue_free()
+	
+	alive = 0
