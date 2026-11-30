@@ -24,7 +24,9 @@ const MENU_SCENE := "res://scenes/UI/menu_screen.tscn"
 const GAME_OVER_SCENE := "res://scenes/UI/game_over_screen.tscn"
 const PAUSE_SCREEN_SCENE := "res://scenes/UI/pause_screen.tscn"
 
+# cutscne management
 var cutscene_playing := false
+var tutorial_complete := false
 
 var wave := 0
 var score := 0

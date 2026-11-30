@@ -14,13 +14,23 @@ signal end_cutscene
 @onready var player_camera: Camera2D = $Player/Camera2D
 @onready var enemies: Node2D = $Enemies
 
+var dialogue_balloon: Node
+
+var cutscene_finished := false
+var active_tween: Tween
+
 func _ready() -> void:
+	if not Game.tutorial_complete:
+		start_tutorial()
+	
+func start_tutorial():
 	Game.cutscene_playing = true
 	lock_player()
+	enemies.visible = false
 	spotlight_player(true)
 	start_cutscene.emit()
 	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
-	DialogueManager.show_dialogue_balloon(
+	dialogue_balloon = DialogueManager.show_dialogue_balloon(
 		load("res://dialogue/tutorial.dialogue"),
 		"start",
 		[self]
@@ -50,15 +60,15 @@ func pan_to(obj: String):
 	if target:
 		if obj == "enemy":
 			switch_cutscene_cam(false)
-		var tween = create_tween()
-		tween.tween_property(
+		active_tween = create_tween()
+		active_tween.tween_property(
 			cutscene_camera,
 			"global_position",
 			target.global_position,
 			1.5
 		).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
-		await tween.finished
+		await active_tween.finished
 		
 		if obj == "player":
 			switch_cutscene_cam()
@@ -69,23 +79,23 @@ func pan_to_target(target: Node2D):
 
 	switch_cutscene_cam(false)
 
-	var tween = create_tween()
-	tween.tween_property(
+	active_tween = create_tween()
+	active_tween.tween_property(
 		cutscene_camera,
 		"global_position",
 		target.global_position,
 		1.5
 	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
-	await tween.finished		
+	await active_tween.finished		
 
 func spotlight_player(above: bool):
 	if above:
 		map.modulate = Color.BLACK
 	else:
-		var tween = create_tween()
-		tween.tween_property(map, "modulate", Color.WHITE, 0.2)
-		await tween.finished
+		active_tween = create_tween()
+		active_tween.tween_property(map, "modulate", Color.WHITE, 0.2)
+		await active_tween.finished
 		
 		await get_tree().create_timer(0.5).timeout
 
@@ -142,6 +152,7 @@ func spawn_lizard_gang() -> Node2D:
 
 func fighting_tutorial(part := 1):
 	if part == 1:
+		enemies.visible = true
 		var lizard = enemies.enemies[0]
 		lizard.animated_sprite_2d.play("turn")
 		await lizard.animated_sprite_2d.animation_finished
@@ -152,6 +163,7 @@ func fighting_tutorial(part := 1):
 		emote_character(lizard)
 		
 		player.cutscene_freeze = false
+		player.perm_direction = Vector2.DOWN
 		player.show_health()
 		
 		lizard.cutscene_freeze = false
@@ -170,8 +182,41 @@ func fighting_tutorial(part := 1):
 		enemies.enemies.clear()
 
 func _on_dialogue_ended(_resource: DialogueResource) -> void:
-	Game.cutscene_playing = false
-	end_cutscene.emit()
+	manage_end_cutscene()
+
+func manage_end_cutscene():
+	
+	if is_instance_valid(dialogue_balloon):
+		dialogue_balloon.dialogue_line = null
+	
+	if cutscene_finished:
+		return
+		
+	cutscene_finished = true
+	
+	if active_tween and active_tween.is_running():
+		active_tween.kill()
+	
 	player.cutscene_freeze = false
+	player.heal(100)
 	player.perm_direction = Vector2.DOWN
+	player.animate_sprite("idle", Vector2.DOWN)
 	player.show_health()
+	
+	for enemy in enemies.get_children():
+		enemy.queue_free()
+	enemies.enemies.clear()
+	
+	get_tree().call_group("emotes", "set_emote")
+	
+	switch_cutscene_cam()
+	map.modulate = Color.WHITE
+	
+	Game.cutscene_playing = false
+	Game.tutorial_complete = true
+	
+	end_cutscene.emit()
+
+
+func _on_skip_tutorial_button_pressed() -> void:
+	manage_end_cutscene()

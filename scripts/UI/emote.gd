@@ -18,6 +18,7 @@ var shake_timer := 0.0
 const SHAKE_INTERVAL := 0.05
 
 func _ready():
+	add_to_group("emotes")
 	home_position = position
 	set_emote()
 
