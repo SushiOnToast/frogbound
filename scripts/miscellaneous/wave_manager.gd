@@ -107,5 +107,8 @@ func _on_player_died() -> void:
 	for enemy in get_children():
 		if enemy is Enemy:
 			enemy.queue_free()
+			
+	for projectile in projectileNode.get_children():
+		projectile.queue_free()
 	
 	alive = 0
