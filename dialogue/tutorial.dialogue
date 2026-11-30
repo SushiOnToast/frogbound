@@ -1,4 +1,5 @@
 ~ start
+$> player.show_health(false)
 $> emote_character(player, "sleepy")
 someone: [wave]Psst...[/wave]
 someone: [wave]Heeeeyyy, wake up buddy...[/wave]

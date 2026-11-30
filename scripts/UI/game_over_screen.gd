@@ -14,4 +14,4 @@ func _input(_event):
 		start_game()
 
 func start_game():		
-		Game.start_game()
+	Game.start_game()

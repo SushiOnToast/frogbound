@@ -22,6 +22,8 @@ var active_tween: Tween
 func _ready() -> void:
 	if not Game.tutorial_complete:
 		start_tutorial()
+	else:
+		end_cutscene.emit()
 	
 func start_tutorial():
 	Game.cutscene_playing = true
