@@ -20,6 +20,8 @@ extends CanvasLayer
 ## The action to use to skip typing the dialogue
 @export var skip_action: StringName = &"ui_cancel"
 
+@export var pitch_variation := 0.08
+
 ## A sound player for voice lines (if they exist).
 @onready var audio_stream_player: AudioStreamPlayer = %AudioStreamPlayer
 
@@ -39,6 +41,10 @@ var will_hide_balloon: bool = false
 var locals: Dictionary = {}
 
 var _locale: String = TranslationServer.get_locale()
+
+var character_sounds: Array[AudioStream] = []
+var characters_since_blip := 0
+var next_blip_at := 7
 
 ## The current line
 var dialogue_line: DialogueLine:
@@ -127,6 +133,51 @@ func start(with_dialogue_resource: DialogueResource = null, cue: String = "", ex
 	dialogue_line = await dialogue_resource.get_next_dialogue_line(start_from_cue, temporary_game_states)
 	show()
 
+func load_character_sounds(character: String) -> void:
+	character_sounds.clear()
+	characters_since_blip = 0
+	next_blip_at = randi_range(2, 3)
+
+	var folder_path := "res://assets/dialogue/talk_sounds/%s/" % character
+
+	var dir := DirAccess.open(folder_path)
+	if dir == null:
+		return
+
+	dir.list_dir_begin()
+
+	var file_name := dir.get_next()
+
+	while file_name != "":
+		if not dir.current_is_dir() and file_name.get_extension().to_lower() in ["wav", "ogg", "mp3"]:
+			var sound := load(folder_path + file_name) as AudioStream
+			if sound:
+				character_sounds.append(sound)
+
+		file_name = dir.get_next()
+
+	dir.list_dir_end()
+	
+func play_character_blip(letter: String) -> void:
+	if character_sounds.is_empty():
+		return
+
+	if letter in [".", "!", "?", ",", ";", ":"]:
+		characters_since_blip = 0
+		return
+
+	if letter == " ":
+		return
+
+	characters_since_blip += 1
+
+	if characters_since_blip >= next_blip_at:
+		audio_stream_player.stream = character_sounds.pick_random()
+		audio_stream_player.pitch_scale = randf_range(0.92, 1.08)
+		audio_stream_player.play()
+
+		characters_since_blip = 0
+		next_blip_at = randi_range(2, 3)
 
 ## Apply any changes to the balloon given a new [DialogueLine].
 func apply_dialogue_line() -> void:
@@ -146,9 +197,7 @@ func apply_dialogue_line() -> void:
 	else:
 		portrait.texture = null
 		
-	var sound_path = "res://assets/dialogue/talk_sounds/%s.wav" % character_string
-	if FileAccess.file_exists(portrait_path):
-		audio_stream_player.stream = load(sound_path) 
+	load_character_sounds(character_string)
 
 	dialogue_label.hide()
 	dialogue_label.dialogue_line = dialogue_line
@@ -233,5 +282,4 @@ func _on_responses_menu_response_selected(response: DialogueResponse) -> void:
 
 
 func _on_dialogue_label_spoke(letter: String, letter_index: int, speed: float) -> void:
-	if not letter in [".", " "]:
-		audio_stream_player.play()
+	play_character_blip(letter)
