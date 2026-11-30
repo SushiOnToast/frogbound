@@ -55,13 +55,13 @@ func _on_wave_changed(new_wave: int) -> void:
 func _on_level_start_cutscene() -> void:
 	wave_label.hide()
 	score_label.hide()
-	instructions.hide()
+	#instructions.hide()
 	skip_tutorial_button.show()
 
 func _on_level_end_cutscene() -> void:
 	wave_label.show()
 	score_label.show()
-	instructions.show()
+	#instructions.show()
 	skip_tutorial_button.hide()
 
 	await get_tree().create_timer(1).timeout

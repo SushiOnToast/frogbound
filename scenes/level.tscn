@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://bd3k7gklaucuh" path="res://scripts/miscellaneous/wave_manager.gd" id="11_t1rx8"]
 [ext_resource type="FontFile" uid="uid://drlwv0nfthp5t" path="res://assets/fonts/Pixelify_Sans/static/PixelifySans-Bold.ttf" id="12_8iemx"]
 [ext_resource type="AudioStream" uid="uid://cmye4dc5im51i" path="res://assets/music/burgers.ogg" id="13_64w2a"]
+[ext_resource type="Theme" uid="uid://cr1esldqkajul" path="res://themes/button.tres" id="14_wc255"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_olg7q"]
 texture = ExtResource("1_ppgk2")
@@ -2697,6 +2698,7 @@ theme_override_font_sizes/font_size = 29
 text = "0 pts"
 
 [node name="Instructions" type="RichTextLabel" parent="CanvasLayer" unique_id=1972695241]
+visible = false
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -2713,13 +2715,16 @@ LMB/SPACE to shoot"
 horizontal_alignment = 2
 
 [node name="SkipTutorialButton" type="Button" parent="CanvasLayer" unique_id=612351809]
-visible = false
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -8.0
-offset_bottom = 8.0
+offset_left = -168.0
+offset_bottom = 49.0
 grow_horizontal = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-10, 10)
+theme = ExtResource("14_wc255")
+action_mode = 0
 text = "Skip Tutorial"
 
 [node name="Overlay" type="CanvasLayer" parent="." unique_id=305970078]

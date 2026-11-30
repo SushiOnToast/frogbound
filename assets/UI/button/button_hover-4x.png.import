@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://g1r2qp74lmu2"
-path="res://.godot/imported/button_pressed.png-fd016114920608d9176dc813b6f8ec09.ctex"
+uid="uid://b44gpu1erd785"
+path="res://.godot/imported/button_hover-4x.png-dfd0ab613736ceaa8d466feeccec2780.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/UI/button/button_pressed.png"
-dest_files=["res://.godot/imported/button_pressed.png-fd016114920608d9176dc813b6f8ec09.ctex"]
+source_file="res://assets/UI/button/button_hover-4x.png"
+dest_files=["res://.godot/imported/button_hover-4x.png-dfd0ab613736ceaa8d466feeccec2780.ctex"]
 
 [params]
 

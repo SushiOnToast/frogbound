@@ -1,10 +1,10 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene format=3 uid="uid://dvtky0braswbo"]
 
-[ext_resource type="Script" path="res://scripts/UI/pause_screen.gd" id="1_pause"]
+[ext_resource type="Script" uid="uid://crvdqyiq20g1h" path="res://scripts/UI/pause_screen.gd" id="1_pause"]
 [ext_resource type="FontFile" uid="uid://mytkj34t7sh4" path="res://assets/fonts/karmatic-arcade/ka1.ttf" id="2_pause"]
 [ext_resource type="FontFile" uid="uid://1qqtaviv0niv" path="res://assets/fonts/Pixelify_Sans/PixelifySans-VariableFont_wght.ttf" id="3_pause"]
 
-[node name="PauseScreen" type="Control"]
+[node name="PauseScreen" type="Control" unique_id=2093571513]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
@@ -14,7 +14,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_pause")
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1164710651]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -23,7 +23,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.65)
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=2145866442]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -42,7 +42,7 @@ theme_override_font_sizes/font_size = 70
 text = "PAUSED"
 horizontal_alignment = 1
 
-[node name="VBox" type="VBoxContainer" parent="."]
+[node name="VBox" type="VBoxContainer" parent="." unique_id=684997985]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -57,19 +57,19 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 16
 
-[node name="ResumeButton" type="Button" parent="VBox"]
+[node name="ResumeButton" type="Button" parent="VBox" unique_id=1315719547]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_pause")
 theme_override_font_sizes/font_size = 27
 text = "Resume (Esc)"
 
-[node name="RestartButton" type="Button" parent="VBox"]
+[node name="RestartButton" type="Button" parent="VBox" unique_id=1751741595]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_pause")
 theme_override_font_sizes/font_size = 27
 text = "Restart"
 
-[node name="MenuButton" type="Button" parent="VBox"]
+[node name="MenuButton" type="Button" parent="VBox" unique_id=1818739356]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_pause")
 theme_override_font_sizes/font_size = 27

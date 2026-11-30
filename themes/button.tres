@@ -1,0 +1,42 @@
+[gd_resource type="Theme" format=3 uid="uid://cr1esldqkajul"]
+
+[ext_resource type="Texture2D" uid="uid://b44gpu1erd785" path="res://assets/UI/button/button_hover-4x.png" id="1_xnr13"]
+[ext_resource type="Texture2D" uid="uid://bvql8bgytagpa" path="res://assets/UI/button/button_normal-4x.png" id="2_q8uvm"]
+[ext_resource type="Texture2D" uid="uid://cbh1yrhpdm3c1" path="res://assets/UI/button/button_pressed-4x.png" id="3_q8uvm"]
+[ext_resource type="FontFile" uid="uid://drlwv0nfthp5t" path="res://assets/fonts/Pixelify_Sans/static/PixelifySans-Bold.ttf" id="4_q8uvm"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xnr13"]
+content_margin_left = 20.0
+content_margin_right = 20.0
+texture = ExtResource("1_xnr13")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q8uvm"]
+content_margin_left = 20.0
+content_margin_right = 20.0
+texture = ExtResource("2_q8uvm")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_spg3m"]
+content_margin_left = 20.0
+content_margin_right = 20.0
+texture = ExtResource("3_q8uvm")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 8.0
+
+[resource]
+default_font = ExtResource("4_q8uvm")
+default_font_size = 20
+Button/font_sizes/font_size = 20
+Button/fonts/font = ExtResource("4_q8uvm")
+Button/styles/hover = SubResource("StyleBoxTexture_xnr13")
+Button/styles/normal = SubResource("StyleBoxTexture_q8uvm")
+Button/styles/pressed = SubResource("StyleBoxTexture_spg3m")
