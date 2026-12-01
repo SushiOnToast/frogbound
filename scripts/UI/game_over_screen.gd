@@ -10,6 +10,7 @@ extends Control
 @onready var guide: Control = $Guide
 @onready var option_1: Label = $Menu/Option1
 @onready var option_2: Label = $Menu/Option2
+@onready var option_3: Label = $Menu/Option3
 @onready var pointer: TextureRect = $Menu/Pointer
 
 var selected_option := 0
@@ -28,7 +29,7 @@ var idle_subtitle_lines: Array[String] = [
 var pointer_bob_tween: Tween
 
 func _ready() -> void:
-	options = [option_1, option_2]
+	options = [option_1, option_2, option_3]
 
 	# Set up the initial text.
 	score_label.text = "Score: 0"
@@ -236,3 +237,5 @@ func confirm_selection() -> void:
 			Game.start_game()
 		1:
 			Game.to_menu()
+		2:
+			get_tree().quit()
