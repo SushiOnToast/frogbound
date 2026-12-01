@@ -8,7 +8,6 @@ signal end_cutscene
 
 @onready var canvas_layer: CanvasLayer = $CanvasLayer
 @onready var player: CharacterBody2D = $Player
-@onready var overlay: CanvasLayer = $Overlay
 @onready var map: Node2D = $map
 @onready var cutscene_camera: Camera2D = $CutsceneCamera
 @onready var player_camera: Camera2D = $Player/Camera2D
@@ -170,6 +169,7 @@ func _on_tutorial_lizard_died():
 	tutorial_lizard_died = true
 
 func reset_fighting_tutorial():
+	player.animated_sprite_2d.play("idle_down")
 	for enemy in enemies.get_children():
 		enemy.queue_free()
 	enemies.enemies.clear()
@@ -232,7 +232,7 @@ func _on_dialogue_ended(_resource: DialogueResource) -> void:
 	manage_end_cutscene()
 
 func manage_end_cutscene():
-	
+	await Transition.close()	
 	if is_instance_valid(dialogue_balloon):
 		dialogue_balloon.dialogue_line = null
 	

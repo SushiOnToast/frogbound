@@ -47,5 +47,7 @@ $> player.show_health(false)
 % someone: Now, now, that's no way to do your job is it? Try again!
 % someone: What are you doing?!? Get up before we get more complaints!
 % someone: Slacking on the first day of the job I see, not today!
+$> Transition.close()
 $> reset_fighting_tutorial()
+$> Transition.open()
 => fighting

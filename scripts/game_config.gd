@@ -68,7 +68,7 @@ func start_game() -> void:
 	_free_pause_overlay()
 	get_tree().paused = false
 	_set_state(State.PLAYING)
-	get_tree().change_scene_to_file(LEVEL_SCENE)
+	Transition.change_scene(LEVEL_SCENE)
 
 
 func pause_game() -> void:

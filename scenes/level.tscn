@@ -2727,9 +2727,6 @@ theme = ExtResource("14_wc255")
 action_mode = 0
 text = "Skip Tutorial"
 
-[node name="Overlay" type="CanvasLayer" parent="." unique_id=305970078]
-layer = 10
-
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=965330444]
 stream = ExtResource("13_64w2a")
 volume_db = -33.761

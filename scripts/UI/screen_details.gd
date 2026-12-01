@@ -63,6 +63,6 @@ func _on_level_end_cutscene() -> void:
 	score_label.show()
 	#instructions.show()
 	skip_tutorial_button.hide()
-
+	await Transition.open()
 	await get_tree().create_timer(1).timeout
 	start_game.emit()
