@@ -279,11 +279,7 @@ func _on_player_died() -> void:
 	await player.play_death_animation()
 	
 	if not Game.cutscene_playing:
-		var tween = create_tween()
-		tween.tween_property(player, "modulate:a", 0, 0.5)
-		await tween.finished
-		await get_tree().create_timer(1).timeout
-		get_tree().change_scene_to_file.call_deferred(Game.GAME_OVER_SCENE)
+		await Transition.change_scene(Game.GAME_OVER_SCENE)
 	else:
 		if is_instance_valid(dialogue_balloon):
 			dialogue_balloon.start(null, "dead", [self])
