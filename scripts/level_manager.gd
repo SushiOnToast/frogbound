@@ -279,6 +279,7 @@ func _on_player_died() -> void:
 	await player.play_death_animation()
 	
 	if not Game.cutscene_playing:
+		await get_tree().create_timer(0.5).timeout
 		await Transition.change_scene(Game.GAME_OVER_SCENE)
 	else:
 		if is_instance_valid(dialogue_balloon):

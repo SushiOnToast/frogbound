@@ -8,7 +8,7 @@ var transitioning := false
 func _ready() -> void:
 	layer = 100
 
-func close(duration := 0.8) -> void:
+func close(duration := 0.5) -> void:
 	if transitioning:
 		return
 
@@ -19,7 +19,7 @@ func close(duration := 0.8) -> void:
 	await tween.finished
 
 
-func open(duration := 0.8) -> void:
+func open(duration := 0.5) -> void:
 	if not transitioning:
 		return
 
@@ -30,12 +30,12 @@ func open(duration := 0.8) -> void:
 	transitioning = false
 
 
-func play_transition(duration := 0.8) -> void:
+func play_transition(duration := 0.5) -> void:
 	await close(duration)
 	await open(duration)
 
 
-func change_scene(scene_path: String, duration := 0.8) -> void:
+func change_scene(scene_path: String, duration := 0.5) -> void:
 	if transitioning:
 		return
 
