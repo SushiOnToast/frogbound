@@ -114,7 +114,7 @@ func to_menu() -> void:
 	_free_pause_overlay()
 	get_tree().paused = false
 	_set_state(State.MENU)
-	get_tree().change_scene_to_file(MENU_SCENE)
+	await Transition.change_scene(MENU_SCENE)
 
 
 func mark_playing() -> void:

@@ -1,4 +1,3 @@
-
 extends CanvasLayer
 
 @onready var fade_rect: ColorRect = $FadeRect
