@@ -13,8 +13,7 @@ signal end_cutscene
 @onready var cutscene_camera: Camera2D = $CutsceneCamera
 @onready var player_camera: Camera2D = $Player/Camera2D
 @onready var enemies: Node2D = $Enemies
-
-@onready var game_over_marker: Marker2D = $GameOverMarker
+@onready var audio_stream_player: AudioStreamPlayer = $AudioStreamPlayer
 
 var dialogue_balloon: Node
 
@@ -270,6 +269,7 @@ func _on_skip_tutorial_button_pressed() -> void:
 	manage_end_cutscene()
 	
 func _on_player_died() -> void:
+	audio_stream_player.stop()
 	for enemy in enemies.get_children():
 		enemy.queue_free()
 	enemies.enemies.clear()
@@ -279,6 +279,10 @@ func _on_player_died() -> void:
 	await player.play_death_animation()
 	
 	if not Game.cutscene_playing:
+		var tween = create_tween()
+		tween.tween_property(player, "modulate:a", 0, 0.5)
+		await tween.finished
+		await get_tree().create_timer(1).timeout
 		get_tree().change_scene_to_file.call_deferred(Game.GAME_OVER_SCENE)
 	else:
 		if is_instance_valid(dialogue_balloon):

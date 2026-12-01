@@ -1,6 +1,10 @@
 extends Control
 
+@onready var title: Label = $Title
+@onready var subtitle: Label = $Subtitle
 @onready var score_label: Label = $ScoreLabel
+@onready var high_score_label: Label = $HighScoreLabel
+@onready var prompt: Label = $Prompt
 
 func _ready() -> void:
 	score_label.text = "Score: " + str(Game.score)

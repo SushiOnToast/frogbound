@@ -16,9 +16,9 @@ const HEART_HP := 10
 const HEART_COUNT := MAX_HEALTH / HEART_HP
 const HEART_SIZE := Vector2(32, 32)
 
-const HEART_FULL_TEXTURE = preload("res://assets/ui/hearts/heart_full.png")
-const HEART_HALF_TEXTURE = preload("res://assets/ui/hearts/heart_half.png")
-const HEART_EMPTY_TEXTURE = preload("res://assets/ui/hearts/heart_empty.png")
+const HEART_FULL_TEXTURE = preload("res://assets/UI/hearts/heart_full.png")
+const HEART_HALF_TEXTURE = preload("res://assets/UI/hearts/heart_half.png")
+const HEART_EMPTY_TEXTURE = preload("res://assets/UI/hearts/heart_empty.png")
 
 # Below this health the hearts pulse red so low health is obvious.
 const LOW_HEALTH := 30
@@ -226,6 +226,4 @@ func die() -> void:
 	player_died.emit()
 	if not Game.cutscene_playing:
 		Game.game_over()
-	else:
-		print("hello")
 		
