@@ -174,6 +174,7 @@ func play_character_blip(letter: String) -> void:
 	if characters_since_blip >= next_blip_at:
 		audio_stream_player.stream = character_sounds.pick_random()
 		audio_stream_player.pitch_scale = randf_range(0.92, 1.08)
+		audio_stream_player.volume_db = randf_range(-3.0, 0.0)
 		audio_stream_player.play()
 
 		characters_since_blip = 0
