@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://drevofd025iah"]
+
+[ext_resource type="Script" uid="uid://dh7jnfmi5a8c6" path="res://scripts/UI/game_over_screen.gd" id="1_k3wv6"]
+[ext_resource type="FontFile" uid="uid://1qqtaviv0niv" path="res://assets/fonts/Pixelify_Sans/PixelifySans-VariableFont_wght.ttf" id="1_yjf6n"]
+[ext_resource type="FontFile" uid="uid://mytkj34t7sh4" path="res://assets/fonts/karmatic-arcade/ka1.ttf" id="2_hff0f"]
+[ext_resource type="Texture2D" uid="uid://craxauqgyb0fa" path="res://assets/UI/cursors.png" id="4_tukgr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qt4na"]
+atlas = ExtResource("4_tukgr")
+region = Rect2(289, 145, 14, 14)
+
+[node name="GameOverScreen" type="Control" unique_id=41242428]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_k3wv6")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1694196032]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Title" type="Label" parent="." unique_id=1098409920]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 61.0
+offset_top = -23.0
+offset_right = 646.0
+offset_bottom = 67.0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.6784314, 0.7372549, 0.22745098, 1)
+theme_override_fonts/font = ExtResource("2_hff0f")
+theme_override_font_sizes/font_size = 80
+text = "Game Over"
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=1521622934]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -511.0
+offset_top = 500.0
+offset_right = -135.0
+offset_bottom = 543.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.920896, 0.96546346, 0.6978609, 1)
+theme_override_fonts/font = ExtResource("1_yjf6n")
+theme_override_font_sizes/font_size = 35
+text = "Score: 0"
+
+[node name="HighScoreLabel" type="Label" parent="." unique_id=158984746]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -509.0
+offset_top = 543.0
+offset_right = -133.0
+offset_bottom = 586.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.6784314, 0.7372549, 0.22745098, 1)
+theme_override_fonts/font = ExtResource("1_yjf6n")
+theme_override_font_sizes/font_size = 35
+text = "High Score: 0"
+
+[node name="Subtitle" type="RichTextLabel" parent="." unique_id=1936783083]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 409.0
+offset_right = 535.0
+offset_bottom = 445.0
+theme_override_colors/default_color = Color(0.45490196, 0.6392157, 0.20392157, 1)
+theme_override_fonts/normal_font = ExtResource("1_yjf6n")
+theme_override_font_sizes/normal_font_size = 27
+text = "They bounced back too hard!"
+
+[node name="Menu" type="Control" parent="." unique_id=682413241]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Option1" type="Label" parent="Menu" unique_id=1386681878]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 809.0
+offset_top = 51.0
+offset_right = 1084.0
+offset_bottom = 94.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.6784314, 0.7372549, 0.22745098, 1)
+theme_override_fonts/font = ExtResource("1_yjf6n")
+theme_override_font_sizes/font_size = 35
+text = "Play Again"
+horizontal_alignment = 2
+
+[node name="Option2" type="Label" parent="Menu" unique_id=64895224]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 809.0
+offset_top = 91.0
+offset_right = 1084.0
+offset_bottom = 134.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.6784314, 0.7372549, 0.22745098, 1)
+theme_override_fonts/font = ExtResource("1_yjf6n")
+theme_override_font_sizes/font_size = 35
+text = "Return to Menu"
+horizontal_alignment = 2
+
+[node name="Pointer" type="TextureRect" parent="Menu" unique_id=1732180728]
+layout_mode = 0
+offset_left = 780.0
+offset_top = 52.0
+offset_right = 820.0
+offset_bottom = 92.0
+texture = SubResource("AtlasTexture_qt4na")

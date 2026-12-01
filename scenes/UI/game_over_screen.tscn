@@ -4,6 +4,10 @@
 [ext_resource type="FontFile" uid="uid://1qqtaviv0niv" path="res://assets/fonts/Pixelify_Sans/PixelifySans-VariableFont_wght.ttf" id="1_yjf6n"]
 [ext_resource type="FontFile" uid="uid://mytkj34t7sh4" path="res://assets/fonts/karmatic-arcade/ka1.ttf" id="2_hff0f"]
 [ext_resource type="Texture2D" uid="uid://craxauqgyb0fa" path="res://assets/UI/cursors.png" id="4_tukgr"]
+[ext_resource type="Texture2D" uid="uid://c10gkxe0g66s" path="res://assets/UI/input_keys/KeyEnter.png" id="5_xvjw1"]
+[ext_resource type="Texture2D" uid="uid://pl8td31k6rif" path="res://assets/UI/input_keys/KeyDown.png" id="6_2jbvo"]
+[ext_resource type="Texture2D" uid="uid://q8cm0d6obf7t" path="res://assets/UI/input_keys/KeyUp.png" id="7_s1y60"]
+[ext_resource type="FontFile" uid="uid://b6ks6ers784g2" path="res://assets/fonts/Pixelify_Sans/static/PixelifySans-Regular.ttf" id="8_2olpm"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qt4na"]
 atlas = ExtResource("4_tukgr")
@@ -76,8 +80,8 @@ text = "High Score: 0"
 layout_mode = 0
 offset_left = 66.0
 offset_top = 409.0
-offset_right = 535.0
-offset_bottom = 445.0
+offset_right = 654.0
+offset_bottom = 490.0
 theme_override_colors/default_color = Color(0.45490196, 0.6392157, 0.20392157, 1)
 theme_override_fonts/normal_font = ExtResource("1_yjf6n")
 theme_override_font_sizes/normal_font_size = 27
@@ -127,3 +131,62 @@ offset_top = 52.0
 offset_right = 820.0
 offset_bottom = 92.0
 texture = SubResource("AtlasTexture_qt4na")
+
+[node name="Guide" type="Control" parent="." unique_id=1043182448]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -246.00006
+offset_top = -128.0
+offset_right = -10.333252
+offset_bottom = 0.666626
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.75, 0.75)
+
+[node name="KeyEnter" type="TextureRect" parent="Guide" unique_id=2059883131]
+layout_mode = 0
+offset_left = 201.0
+offset_top = 40.0
+offset_right = 241.0
+offset_bottom = 80.0
+texture = ExtResource("5_xvjw1")
+
+[node name="KeyDown" type="TextureRect" parent="Guide" unique_id=2108781380]
+layout_mode = 0
+offset_left = 115.0
+offset_top = 40.0
+offset_right = 155.0
+offset_bottom = 80.0
+texture = ExtResource("6_2jbvo")
+
+[node name="KeyUp" type="TextureRect" parent="Guide" unique_id=1718532799]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 40.0
+offset_right = 112.0
+offset_bottom = 80.0
+texture = ExtResource("7_s1y60")
+
+[node name="Label" type="Label" parent="Guide" unique_id=2135556271]
+layout_mode = 0
+offset_left = 79.0
+offset_top = 80.0
+offset_right = 148.0
+offset_bottom = 108.0
+theme_override_fonts/font = ExtResource("8_2olpm")
+theme_override_font_sizes/font_size = 22
+text = "Select"
+
+[node name="Label2" type="Label" parent="Guide" unique_id=1529584250]
+layout_mode = 0
+offset_left = 177.0
+offset_top = 80.0
+offset_right = 258.0
+offset_bottom = 108.0
+theme_override_fonts/font = ExtResource("8_2olpm")
+theme_override_font_sizes/font_size = 22
+text = "Confirm"
