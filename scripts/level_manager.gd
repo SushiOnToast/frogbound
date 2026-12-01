@@ -21,7 +21,15 @@ var dialogue_balloon: Node
 var cutscene_finished := false
 var active_tween: Tween
 
+var player_original_pos
+var lizard_original_pos
+
+var player_died_during_fight := false
+var tutorial_lizard_died := false
+
 func _ready() -> void:
+	player_original_pos = player.global_position
+	lizard_original_pos = enemies.enemies[0].global_position
 	player.player_died.connect(_on_player_died)
 	if not Game.tutorial_complete:
 		start_tutorial()
@@ -159,6 +167,27 @@ func spawn_lizard_gang() -> Node2D:
 
 	return anchor
 
+func _on_tutorial_lizard_died():
+	tutorial_lizard_died = true
+
+func reset_fighting_tutorial():
+	for enemy in enemies.get_children():
+		enemy.queue_free()
+	enemies.enemies.clear()
+	
+	player.global_position = player_original_pos
+	player.heal(100)
+	
+	var lizard = lizard_scene.instantiate()
+	enemies.add_child(lizard)
+	lizard.animated_sprite_2d.play("idle_down")
+	lizard.cutscene_freeze = true
+	lizard.global_position = lizard_original_pos
+	lizard.player = player
+	enemies.enemies.append(lizard)
+	
+	map.modulate = Color.WHITE
+
 func fighting_tutorial(part := 1):
 	if part == 1:
 		enemies.visible = true
@@ -170,14 +199,24 @@ func fighting_tutorial(part := 1):
 	elif part == 2:
 		var lizard = enemies.enemies[0]
 		emote_character(lizard)
-		
+
+		player_died_during_fight = false
+		tutorial_lizard_died = false
+
+		lizard.died.connect(_on_tutorial_lizard_died, CONNECT_ONE_SHOT)
+
 		player.cutscene_freeze = false
 		player.perm_direction = Vector2.DOWN
 		player.show_health()
-		
+
 		lizard.cutscene_freeze = false
-		
-		await lizard.died
+
+		while not player_died_during_fight and not tutorial_lizard_died:
+			await get_tree().process_frame
+
+		if player_died_during_fight:
+			return
+
 		lock_player()
 	elif part == 3:
 		var anchor = spawn_lizard_gang()
@@ -231,8 +270,16 @@ func _on_skip_tutorial_button_pressed() -> void:
 	manage_end_cutscene()
 	
 func _on_player_died() -> void:
+	for enemy in enemies.get_children():
+		enemy.queue_free()
+	enemies.enemies.clear()
+	
 	spotlight_player(true)
 	player.show_health(false)
 	await player.play_death_animation()
 	
-	get_tree().change_scene_to_file.call_deferred(Game.GAME_OVER_SCENE)
+	if not Game.cutscene_playing:
+		get_tree().change_scene_to_file.call_deferred(Game.GAME_OVER_SCENE)
+	else:
+		if is_instance_valid(dialogue_balloon):
+			dialogue_balloon.start(null, "dead", [self])

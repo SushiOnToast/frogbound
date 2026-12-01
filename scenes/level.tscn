@@ -2743,20 +2743,6 @@ limit_right = 656
 limit_bottom = 656
 limit_smoothed = true
 
-[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=398136125]
-
-[node name="GameOverLabel" type="Label" parent="." unique_id=1244291746]
-offset_left = -88.0
-offset_top = 1224.0
-offset_right = 644.0
-offset_bottom = 1337.0
-theme_override_fonts/font = ExtResource("10_olg7q")
-theme_override_font_sizes/font_size = 100
-text = "GAME OVER"
-
-[node name="GameOverMarker" type="Marker2D" parent="." unique_id=1812500245]
-position = Vector2(278, 1280)
-
 [connection signal="end_cutscene" from="." to="CanvasLayer" method="_on_level_end_cutscene"]
 [connection signal="start_cutscene" from="." to="CanvasLayer" method="_on_level_start_cutscene"]
 [connection signal="start_game" from="CanvasLayer" to="WaveManager" method="_on_canvas_layer_start_game"]
