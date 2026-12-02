@@ -13,7 +13,6 @@
 [ext_resource type="Script" uid="uid://sgk33wpbiut6" path="res://scripts/UI/screen_details.gd" id="10_t1rx8"]
 [ext_resource type="Script" uid="uid://bd3k7gklaucuh" path="res://scripts/miscellaneous/wave_manager.gd" id="11_t1rx8"]
 [ext_resource type="FontFile" uid="uid://drlwv0nfthp5t" path="res://assets/fonts/Pixelify_Sans/static/PixelifySans-Bold.ttf" id="12_8iemx"]
-[ext_resource type="AudioStream" uid="uid://cmye4dc5im51i" path="res://assets/music/burgers.ogg" id="13_64w2a"]
 [ext_resource type="Theme" uid="uid://cr1esldqkajul" path="res://themes/button.tres" id="14_wc255"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_olg7q"]
@@ -2726,10 +2725,6 @@ offset_transform_position = Vector2(-10, 10)
 theme = ExtResource("14_wc255")
 action_mode = 0
 text = "Skip Tutorial"
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=965330444]
-stream = ExtResource("13_64w2a")
-volume_db = -33.761
 
 [node name="CutsceneCamera" type="Camera2D" parent="." unique_id=1516240526]
 enabled = false

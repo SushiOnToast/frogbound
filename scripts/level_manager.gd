@@ -12,7 +12,6 @@ signal end_cutscene
 @onready var cutscene_camera: Camera2D = $CutsceneCamera
 @onready var player_camera: Camera2D = $Player/Camera2D
 @onready var enemies: Node2D = $Enemies
-@onready var audio_stream_player: AudioStreamPlayer = $AudioStreamPlayer
 
 var dialogue_balloon: Node
 
@@ -30,6 +29,7 @@ func _ready() -> void:
 	lizard_original_pos = enemies.enemies[0].global_position
 	player.player_died.connect(_on_player_died)
 	if not Game.tutorial_complete:
+		MusicManager.stop_music(0.5)
 		start_tutorial()
 	else:
 		end_cutscene.emit()
@@ -270,7 +270,7 @@ func _on_skip_tutorial_button_pressed() -> void:
 	manage_end_cutscene()
 	
 func _on_player_died() -> void:
-	audio_stream_player.stop()
+	MusicManager.stop_music(0.1)
 	for enemy in enemies.get_children():
 		enemy.queue_free()
 	enemies.enemies.clear()

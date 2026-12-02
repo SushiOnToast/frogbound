@@ -4,6 +4,7 @@ extends Control
 @onready var menu_controller: MenuController = $Menu
 
 func _ready() -> void:
+	MusicManager.play_menu_music()
 	_center_frog()
 	get_viewport().size_changed.connect(_center_frog)
 	menu_controller.option_selected.connect(_on_menu_option_selected)

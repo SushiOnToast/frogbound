@@ -79,6 +79,7 @@ func pause_game() -> void:
 	_set_state(State.PAUSED)
 	get_tree().paused = true
 	_show_pause_overlay()
+	MusicManager.play_pause_music()
 
 
 func resume_game() -> void:
@@ -87,6 +88,7 @@ func resume_game() -> void:
 	_free_pause_overlay()
 	get_tree().paused = false
 	_set_state(State.PLAYING)
+	MusicManager.play_gameplay_music()
 
 
 func toggle_pause() -> void:

@@ -128,7 +128,7 @@ scale = Vector2(5, 5)
 sprite_frames = SubResource("SpriteFrames_7e1q3")
 animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.16087614
+frame_progress = 0.892453
 
 [node name="Label" type="Label" parent="." unique_id=823836649]
 layout_mode = 1

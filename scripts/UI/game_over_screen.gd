@@ -21,6 +21,7 @@ var idle_subtitle_lines: Array[String] = [
 
 
 func _ready() -> void:
+	MusicManager.play_game_over_music()
 	menu.option_selected.connect(_on_menu_option_selected)
 	menu.set_active(false)
 	
