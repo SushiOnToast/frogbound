@@ -44,6 +44,7 @@ func start_tutorial():
 	cutscene_camera.zoom = Vector2(4.0, 4.0)
 	
 	start_cutscene.emit()
+
 	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
 	dialogue_balloon = DialogueManager.show_dialogue_balloon(
 		load("res://dialogue/tutorial.dialogue"),

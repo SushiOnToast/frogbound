@@ -1,6 +1,7 @@
 ~ start
 $> player.show_health(false)
 $> emote_character(player, "sleepy")
+$> get_tree().create_timer(1).timeout
 someone: [wave]Psst...[/wave]
 someone: [wave]Heeeeyyy, wake up buddy...[/wave]
 someone: Hello??
