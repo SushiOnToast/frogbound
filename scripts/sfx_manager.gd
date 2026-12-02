@@ -16,6 +16,7 @@ const SOUNDS := {
 	"heal": "res://assets/sfx/heal.wav",
 	"fall": "res://assets/sfx/death/fall.wav",
 	"float": "res://assets/sfx/death/float.wav",
+	"wake_up": "res://assets/sfx/wake_up.wav"
 }
 
 const TYPING_SOUNDS := [
@@ -111,3 +112,6 @@ func play_fall() -> void:
 	
 func play_float() -> void:
 	play("float")
+
+func play_wake_up() -> void:
+	play("wake_up")

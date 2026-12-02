@@ -6,6 +6,7 @@ someone: [wave]Psst...[/wave]
 someone: [wave]Heeeeyyy, wake up buddy...[/wave]
 someone: Hello??
 $> emote_character(player, "shocked")
+$> Sfx.play_wake_up()
 someone: [shake]WAKE UPPPP[/shake]
 $> emote_character(player)
 $> spotlight_player(false)
