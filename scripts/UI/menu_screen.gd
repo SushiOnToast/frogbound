@@ -18,4 +18,4 @@ func _on_menu_option_selected(index: int) -> void:
 		0:
 			Game.start_game()
 		1:
-			get_tree().quit()
+			Game.quit_game()

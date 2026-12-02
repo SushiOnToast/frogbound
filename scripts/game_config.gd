@@ -63,13 +63,15 @@ func _set_state(new_state: State) -> void:
 
 
 func start_game() -> void:
-	Sfx.play_click()
 	reset()
 	_free_pause_overlay()
 	get_tree().paused = false
 	_set_state(State.PLAYING)
 	await Transition.change_scene(LEVEL_SCENE)
 
+func quit_game() -> void:
+	await get_tree().process_frame
+	get_tree().quit()
 
 func pause_game() -> void:
 	if state != State.PLAYING:
@@ -97,7 +99,6 @@ func toggle_pause() -> void:
 func game_over() -> void:
 	if state == State.GAME_OVER:
 		return
-	Sfx.play_game_over()
 	_free_pause_overlay()
 	get_tree().paused = false
 	_set_state(State.GAME_OVER)

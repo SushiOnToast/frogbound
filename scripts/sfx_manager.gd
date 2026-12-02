@@ -8,7 +8,8 @@ const SOUNDS := {
 	"enemy_die": "res://assets/sfx/enemy_die.wav",
 	"player_hurt": "res://assets/sfx/player_hurt.wav",
 	"wave_clear": "res://assets/sfx/wave_clear.wav",
-	"click": "res://assets/sfx/click.wav",
+	"select": "res://assets/sfx/UI/select.wav",
+	"accept": "res://assets/sfx/UI/accept.wav",
 	"game_over": "res://assets/sfx/game_over.wav",
 	"heal": "res://assets/sfx/heal.wav",
 }
@@ -34,7 +35,7 @@ func play(sound_name: String) -> void:
 	var player := _players[_next]
 	_next = (_next + 1) % POOL_SIZE
 	player.stream = _streams[SOUNDS[sound_name]]
-	player.pitch_scale = randf_range(0.95, 1.05)
+	#player.pitch_scale = randf_range(0.95, 1.05)
 	player.play()
 
 
@@ -58,9 +59,11 @@ func play_wave_clear() -> void:
 	play("wave_clear")
 
 
-func play_click() -> void:
-	play("click")
-
+func play_select() -> void:
+	play("select")
+	
+func play_accept() -> void:
+	play("accept")
 
 func play_game_over() -> void:
 	play("game_over")

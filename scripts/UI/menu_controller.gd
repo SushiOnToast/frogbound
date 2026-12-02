@@ -57,14 +57,17 @@ func _input(event: InputEvent) -> void:
 		return
 
 	if event.is_action_pressed("ui_up"):
+		Sfx.play_select()
 		change_selection(-1)
 		get_viewport().set_input_as_handled()
 
 	elif event.is_action_pressed("ui_down"):
+		Sfx.play_select()
 		change_selection(1)
 		get_viewport().set_input_as_handled()
 
 	elif event.is_action_pressed("menu_interact"):
+		Sfx.play_accept()
 		confirm_selection()
 		get_viewport().set_input_as_handled()
 
