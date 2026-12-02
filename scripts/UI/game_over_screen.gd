@@ -60,11 +60,13 @@ func play_intro() -> void:
 
 	# Count up to the final score.
 	await count_score()
+	print("onto intro")
 
 	# 4. Reveal the high score.
 	tween = create_tween()
 	tween.tween_property(high_score_label, "modulate:a", 1.0, 0.4)
 	await tween.finished
+	print("high score reveal")
 
 	if Game.is_new_high_score:
 		await flash_high_score()
@@ -122,16 +124,32 @@ func idle_subtitle_loop() -> void:
 		await type_subtitle()
 
 func count_score() -> void:
-	var tween := create_tween()
+	var duration := 1.5
+	var elapsed := 0.0
 
-	tween.tween_method(
+	var start_delay := 0.04
+	var end_delay := 0.2
+
+	var score_tween := create_tween()
+
+	score_tween.tween_method(
 		update_score_text,
 		0.0,
 		float(Game.score),
-		1.0
+		duration
 	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
-	await tween.finished
+	while elapsed < duration:
+		Sfx.play_score_tick()
+
+		var progress := elapsed / duration
+		var delay := lerpf(start_delay, end_delay, progress)
+
+		await get_tree().create_timer(delay).timeout
+		elapsed += delay
+
+	update_score_text(float(Game.score))
+	print("Score finished")
 
 
 func update_score_text(value: float) -> void:
@@ -139,6 +157,7 @@ func update_score_text(value: float) -> void:
 
 
 func flash_high_score() -> void:
+	Sfx.play_high_score()
 	var tween := create_tween()
 	tween.set_loops(3)
 

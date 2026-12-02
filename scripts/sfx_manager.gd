@@ -10,6 +10,8 @@ const SOUNDS := {
 	"wave_clear": "res://assets/sfx/wave_clear.wav",
 	"select": "res://assets/sfx/UI/select.wav",
 	"accept": "res://assets/sfx/UI/accept.wav",
+	"high_score": "res://assets/sfx/UI/high_score.wav",
+	"score_tick": "res://assets/sfx/UI/score_tick.wav",
 	"game_over": "res://assets/sfx/game_over.wav",
 	"heal": "res://assets/sfx/heal.wav",
 }
@@ -89,6 +91,12 @@ func play_select() -> void:
 	
 func play_accept() -> void:
 	play("accept")
+	
+func play_high_score() -> void:
+	play("high_score")
+	
+func play_score_tick() -> void:
+	play("score_tick")
 
 func play_game_over() -> void:
 	play("game_over")

@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://cmlaeebdpgope"
-path="res://.godot/imported/text-3.wav-28086fa2e86ceee63861fc09c5ea6c4f.sample"
+uid="uid://b8b6h8qr5eeu0"
+path="res://.godot/imported/score_tick.wav-da04f295a17fc16c4e8bc77a54b25174.sample"
 
 [deps]
 
-source_file="res://assets/sfx/UI/typing/text-3.wav"
-dest_files=["res://.godot/imported/text-3.wav-28086fa2e86ceee63861fc09c5ea6c4f.sample"]
+source_file="res://assets/sfx/UI/score_tick.wav"
+dest_files=["res://.godot/imported/score_tick.wav-da04f295a17fc16c4e8bc77a54b25174.sample"]
 
 [params]
 
