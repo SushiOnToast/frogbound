@@ -60,13 +60,11 @@ func play_intro() -> void:
 
 	# Count up to the final score.
 	await count_score()
-	print("onto intro")
 
 	# 4. Reveal the high score.
 	tween = create_tween()
 	tween.tween_property(high_score_label, "modulate:a", 1.0, 0.4)
 	await tween.finished
-	print("high score reveal")
 
 	if Game.is_new_high_score:
 		await flash_high_score()
@@ -152,7 +150,6 @@ func count_score() -> void:
 		elapsed += delay
 
 	update_score_text(float(Game.score))
-	print("Score finished")
 
 
 func update_score_text(value: float) -> void:

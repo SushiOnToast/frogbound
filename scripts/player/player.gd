@@ -8,7 +8,7 @@ signal player_died
 @onready var canvas_layer: CanvasLayer = $CanvasLayer
 @onready var emote: Sprite2D = $Emote
 
-var cutscene_freeze = true
+var cutscene_freeze = false
 
 const MAX_HEALTH = 100
 
