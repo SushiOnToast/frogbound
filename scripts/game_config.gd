@@ -49,7 +49,7 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
-		if state == State.PLAYING and not cutscene_playing:
+		if state == State.PLAYING:
 			pause_game()
 		elif state == State.PAUSED:
 			resume_game()
@@ -88,7 +88,7 @@ func resume_game() -> void:
 	_free_pause_overlay()
 	get_tree().paused = false
 	_set_state(State.PLAYING)
-	MusicManager.play_gameplay_music()
+	MusicManager.resume_from_pause()
 
 
 func toggle_pause() -> void:
@@ -128,7 +128,7 @@ func _show_pause_overlay() -> void:
 	if _pause_layer != null:
 		return
 	var layer := CanvasLayer.new()
-	layer.layer = 10
+	layer.layer = 75
 	layer.process_mode = Node.PROCESS_MODE_ALWAYS
 	var overlay: Control = load(PAUSE_SCREEN_SCENE).instantiate()
 	layer.add_child(overlay)
