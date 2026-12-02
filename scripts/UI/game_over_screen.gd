@@ -124,6 +124,9 @@ func idle_subtitle_loop() -> void:
 		await type_subtitle()
 
 func count_score() -> void:
+	if Game.score <= 0:
+		update_score_text(0)
+		return
 	var duration := 1.5
 	var elapsed := 0.0
 
@@ -138,7 +141,7 @@ func count_score() -> void:
 		float(Game.score),
 		duration
 	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-
+	
 	while elapsed < duration:
 		Sfx.play_score_tick()
 

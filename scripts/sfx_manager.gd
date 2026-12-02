@@ -14,6 +14,8 @@ const SOUNDS := {
 	"score_tick": "res://assets/sfx/UI/score_tick.wav",
 	"game_over": "res://assets/sfx/game_over.wav",
 	"heal": "res://assets/sfx/heal.wav",
+	"fall": "res://assets/sfx/death/fall.wav",
+	"float": "res://assets/sfx/death/float.wav",
 }
 
 const TYPING_SOUNDS := [
@@ -101,6 +103,11 @@ func play_score_tick() -> void:
 func play_game_over() -> void:
 	play("game_over")
 
-
 func play_heal() -> void:
 	play("heal")
+	
+func play_fall() -> void:
+	play("fall")
+	
+func play_float() -> void:
+	play("float")

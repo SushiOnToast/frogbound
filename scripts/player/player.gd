@@ -173,7 +173,8 @@ func play_death_animation() -> void:
 
 	var original_position: Vector2 = animated_sprite_2d.position
 	var original_scale: Vector2 = animated_sprite_2d.scale
-
+	
+	Sfx.play_player_hurt()
 	animated_sprite_2d.play("idle_down")
 	await get_tree().create_timer(0.35).timeout
 
@@ -200,6 +201,7 @@ func play_death_animation() -> void:
 
 	await get_tree().create_timer(0.25).timeout
 
+	Sfx.play_fall()
 	animated_sprite_2d.play("dead")
 
 	var squash := create_tween()
@@ -218,6 +220,7 @@ func play_death_animation() -> void:
 	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 	await get_tree().create_timer(0.5).timeout
+	Sfx.play_float()
 	await emote.set_emote("dead")
 
 		

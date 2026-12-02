@@ -64,6 +64,5 @@ func _on_level_end_cutscene() -> void:
 	#instructions.show()
 	skip_tutorial_button.hide()
 	await Transition.open()
-	await get_tree().create_timer(1).timeout
 	MusicManager.play_gameplay_music()
 	start_game.emit()
