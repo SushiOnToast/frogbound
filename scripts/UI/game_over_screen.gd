@@ -87,6 +87,12 @@ func type_subtitle() -> void:
 
 	for i in range(total_characters + 1):
 		subtitle.visible_characters = i
+		if i < total_characters:
+			var character := subtitle.text.substr(i, 1)
+
+			if character != " " and randf() < 0.75:
+				Sfx.play_typing()
+		
 		await get_tree().create_timer(0.03).timeout
 
 func idle_subtitle_loop() -> void:

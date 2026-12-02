@@ -14,7 +14,11 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	music_player.process_mode = Node.PROCESS_MODE_ALWAYS
 	
-func play_music(track: AudioStream, fade_duration := 1.0) -> void:
+func play_music(
+	track: AudioStream,
+	fade_duration := 1.0,
+	target_volume_db := 0.0
+) -> void:
 	if music_player.stream == track and music_player.playing:
 		return
 
@@ -40,7 +44,7 @@ func play_music(track: AudioStream, fade_duration := 1.0) -> void:
 	music_tween.tween_property(
 		music_player,
 		"volume_db",
-		0.0,
+		target_volume_db,
 		fade_duration / 2.0
 	)
 
@@ -67,7 +71,7 @@ func play_gameplay_music() -> void:
 	play_music(GAMEPLAY_MUSIC)
 #
 func play_game_over_music() -> void:
-	play_music(GAME_OVER_MUSIC)
+	play_music(GAME_OVER_MUSIC, 1.0, -6.0)
 
 func play_pause_music() -> void:
 	play_music(PAUSE_MUSIC)

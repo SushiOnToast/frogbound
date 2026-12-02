@@ -14,10 +14,20 @@ const SOUNDS := {
 	"heal": "res://assets/sfx/heal.wav",
 }
 
+const TYPING_SOUNDS := [
+	"res://assets/dialogue/talk_sounds/someone/blip_01.wav",
+	"res://assets/dialogue/talk_sounds/someone/blip_02.wav",
+	"res://assets/dialogue/talk_sounds/someone/blip_03.wav",
+	"res://assets/dialogue/talk_sounds/someone/blip_04.wav",
+	"res://assets/dialogue/talk_sounds/someone/blip_05.wav",
+	"res://assets/dialogue/talk_sounds/someone/blip_06.wav",
+]
+
 var _players: Array[AudioStreamPlayer] = []
 var _next := 0
 var _streams: Dictionary = {}
 
+var _typing_streams: Array[AudioStream] = []
 
 func _ready() -> void:
 	for path in SOUNDS.values():
@@ -27,17 +37,32 @@ func _ready() -> void:
 		player.volume_db = -6.0
 		add_child(player)
 		_players.append(player)
-
+	for path in TYPING_SOUNDS:
+		var stream := load(path) as AudioStream
+		if stream:
+			_typing_streams.append(stream)
 
 func play(sound_name: String) -> void:
 	if not SOUNDS.has(sound_name):
 		return
 	var player := _players[_next]
+	player.volume_db = -6.0
+	player.pitch_scale = 1.0
 	_next = (_next + 1) % POOL_SIZE
 	player.stream = _streams[SOUNDS[sound_name]]
-	#player.pitch_scale = randf_range(0.95, 1.05)
 	player.play()
 
+func play_typing() -> void:
+	if _typing_streams.is_empty():
+		return
+
+	var player := _players[_next]
+	player.volume_db = -12.0
+	_next = (_next + 1) % POOL_SIZE
+
+	player.stream = _typing_streams.pick_random()
+	player.pitch_scale = randf_range(0.92, 1.08)
+	player.play()
 
 func play_shoot() -> void:
 	play("shoot")
