@@ -1,11 +1,18 @@
+
 class_name MenuController
 extends Control
 
 signal option_selected(index: int)
 
+enum PointerSide {
+	LEFT,
+	RIGHT
+}
+
 @export var option_paths: Array[NodePath] = []
 @export var pointer_path: NodePath
 
+@export var pointer_side: PointerSide = PointerSide.LEFT
 @export var pointer_gap := 12.0
 @export var pointer_bob_distance := 2.0
 @export var pointer_bob_duration := 0.35
@@ -38,6 +45,9 @@ func _ready() -> void:
 	if pointer == null:
 		push_warning("MenuController could not find its pointer.")
 		return
+
+	# Flip the pointer if it is on the right.
+	pointer.flip_h = pointer_side == PointerSide.RIGHT
 
 	update_selection()
 
@@ -76,17 +86,24 @@ func change_selection(direction: int) -> void:
 func update_selection() -> void:
 	var selected := options[selected_option]
 
-	# Calculate the pointer position in its parent's coordinate space.
-	var target_global_position := selected.global_position + Vector2(
-		-pointer.size.x - pointer_gap,
-		(selected.size.y - pointer.size.y) / 2.0
-	)
+	var target_x: float
+
+	if pointer_side == PointerSide.LEFT:
+		target_x = selected.global_position.x - pointer.size.x - pointer_gap
+	else:
+		target_x = selected.global_position.x + selected.size.x + pointer_gap
+
+	var target_y := selected.global_position.y + (
+		selected.size.y - pointer.size.y
+	) / 2.0
+
+	var target_global_position := Vector2(target_x, target_y)
 
 	var target_position: Vector2 = (
 		pointer.get_parent() as CanvasItem
 	).get_global_transform().affine_inverse() * target_global_position
 
-	# Stop any existing pointer animations.
+	# Stop existing pointer animations.
 	if pointer_bob_tween and pointer_bob_tween.is_running():
 		pointer_bob_tween.kill()
 

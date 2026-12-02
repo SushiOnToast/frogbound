@@ -1,26 +1,20 @@
 extends Control
 
-
-@onready var resume_button: Button = $VBox/ResumeButton
-
+@onready var menu: MenuController = $Menu
 
 func _ready() -> void:
-	resume_button.grab_focus()
-	$VBox/ResumeButton.pressed.connect(_on_resume_pressed)
-	$VBox/RestartButton.pressed.connect(_on_restart_pressed)
-	$VBox/MenuButton.pressed.connect(_on_menu_pressed)
+	menu.option_selected.connect(_on_menu_option_selected)
 
+func _on_menu_option_selected(index: int) -> void:
+	match index:
+		0:
+			Game.resume_game()
 
-func _on_resume_pressed() -> void:
-	Sfx.play_click()
-	Game.resume_game()
+		1:
+			Game.start_game()
 
-
-func _on_restart_pressed() -> void:
-	Sfx.play_click()
-	Game.start_game()
-
-
-func _on_menu_pressed() -> void:
-	Sfx.play_click()
-	Game.to_menu()
+		2:
+			Game.to_menu()
+		
+		3:
+			get_tree().quit()

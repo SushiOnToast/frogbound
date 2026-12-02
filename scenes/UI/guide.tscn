@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://bu3mmf2s3xfv6"]
+
+[ext_resource type="Texture2D" uid="uid://c10gkxe0g66s" path="res://assets/UI/input_keys/KeyEnter.png" id="1_ogcaa"]
+[ext_resource type="Texture2D" uid="uid://pl8td31k6rif" path="res://assets/UI/input_keys/KeyDown.png" id="2_mtije"]
+[ext_resource type="Texture2D" uid="uid://q8cm0d6obf7t" path="res://assets/UI/input_keys/KeyUp.png" id="3_m1ym6"]
+[ext_resource type="FontFile" uid="uid://b6ks6ers784g2" path="res://assets/fonts/Pixelify_Sans/static/PixelifySans-Regular.ttf" id="4_bdjit"]
+
+[node name="Guide" type="Control" unique_id=252178991]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -246.00006
+offset_top = -128.0
+offset_right = -10.333252
+offset_bottom = 0.666626
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.75, 0.75)
+
+[node name="KeyEnter" type="TextureRect" parent="." unique_id=1686560045]
+layout_mode = 0
+offset_left = 201.0
+offset_top = 40.0
+offset_right = 241.0
+offset_bottom = 80.0
+texture = ExtResource("1_ogcaa")
+
+[node name="KeyDown" type="TextureRect" parent="." unique_id=1591234275]
+layout_mode = 0
+offset_left = 115.0
+offset_top = 40.0
+offset_right = 155.0
+offset_bottom = 80.0
+texture = ExtResource("2_mtije")
+
+[node name="KeyUp" type="TextureRect" parent="." unique_id=1913183468]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 40.0
+offset_right = 112.0
+offset_bottom = 80.0
+texture = ExtResource("3_m1ym6")
+
+[node name="Label" type="Label" parent="." unique_id=1699518674]
+layout_mode = 0
+offset_left = 79.0
+offset_top = 80.0
+offset_right = 148.0
+offset_bottom = 108.0
+theme_override_fonts/font = ExtResource("4_bdjit")
+theme_override_font_sizes/font_size = 22
+text = "Select"
+
+[node name="Label2" type="Label" parent="." unique_id=746553789]
+layout_mode = 0
+offset_left = 177.0
+offset_top = 80.0
+offset_right = 258.0
+offset_bottom = 108.0
+theme_override_fonts/font = ExtResource("4_bdjit")
+theme_override_font_sizes/font_size = 22
+text = "Confirm"
