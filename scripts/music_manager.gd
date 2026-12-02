@@ -6,6 +6,7 @@ const MENU_MUSIC = preload("res://assets/music/menu.ogg")
 const GAMEPLAY_MUSIC = preload("res://assets/music/gameplay.ogg")
 const GAME_OVER_MUSIC = preload("res://assets/music/game_over.ogg")
 const PAUSE_MUSIC = preload("res://assets/music/pause.ogg")
+const CUTSCENE_MUSIC = preload("res://assets/music/cutscene.ogg")
 
 var music_tween: Tween
 
@@ -69,9 +70,12 @@ func play_menu_music() -> void:
 
 func play_gameplay_music() -> void:
 	play_music(GAMEPLAY_MUSIC)
-#
+
 func play_game_over_music() -> void:
 	play_music(GAME_OVER_MUSIC, 1.0, -6.0)
+
+func play_cutscene_music() -> void:
+	play_music(CUTSCENE_MUSIC, 0.1, -12.0)
 
 func play_pause_music() -> void:
 	play_music(PAUSE_MUSIC)
