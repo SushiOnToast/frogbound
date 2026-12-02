@@ -1,4 +1,3 @@
-
 extends Control
 
 @onready var title: Label = $Title
@@ -6,15 +5,9 @@ extends Control
 @onready var high_score_label: Label = $HighScoreLabel
 @onready var subtitle: RichTextLabel = $Subtitle
 
-@onready var menu: Control = $Menu
+@onready var menu: MenuController = $Menu
 @onready var guide: Control = $Guide
-@onready var option_1: Label = $Menu/Option1
-@onready var option_2: Label = $Menu/Option2
-@onready var option_3: Label = $Menu/Option3
-@onready var pointer: TextureRect = $Menu/Pointer
 
-var selected_option := 0
-var options: Array[Label] = []
 var intro_finished := false
 
 var idle_subtitle_lines: Array[String] = [
@@ -26,11 +19,11 @@ var idle_subtitle_lines: Array[String] = [
 	"Have faith and try again, little one",
 ]
 
-var pointer_bob_tween: Tween
 
 func _ready() -> void:
-	options = [option_1, option_2, option_3]
-
+	menu.option_selected.connect(_on_menu_option_selected)
+	menu.set_active(false)
+	
 	# Set up the initial text.
 	score_label.text = "Score: 0"
 
@@ -83,10 +76,9 @@ func play_intro() -> void:
 	tween.tween_property(guide, "modulate:a", 1.0, 0.5)
 	await tween.finished
 
-	update_selection()
+	menu.set_active(true)
 	intro_finished = true
 	
-	animate_pointer()
 	idle_subtitle_loop()
 
 func type_subtitle() -> void:
@@ -160,79 +152,8 @@ func flash_high_score() -> void:
 	await tween.finished
 
 
-func _input(event: InputEvent) -> void:
-	if not intro_finished:
-		return
-
-	if event.is_action_pressed("ui_up"):
-		change_selection(-1)
-
-	elif event.is_action_pressed("ui_down"):
-		change_selection(1)
-
-	elif event.is_action_pressed("menu_interact"):
-		confirm_selection()
-
-
-func change_selection(direction: int) -> void:
-	selected_option = wrapi(
-		selected_option + direction,
-		0,
-		options.size()
-	)
-
-	update_selection()
-
-func animate_pointer() -> void:
-	pointer_bob_tween = create_tween()
-	pointer_bob_tween.set_loops()
-
-	pointer_bob_tween.tween_property(
-		pointer,
-		"position:x",
-		pointer.position.x - 2.0,
-		0.35
-	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-
-	pointer_bob_tween.tween_property(
-		pointer,
-		"position:x",
-		pointer.position.x + 2.0,
-		0.35
-	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-
-func update_selection() -> void:
-	var selected := options[selected_option]
-
-	var gap := 12.0
-
-	var target_position := Vector2(
-		selected.position.x - pointer.size.x - gap,
-		selected.position.y + (selected.size.y - pointer.size.y) / 2.0
-	)
-	
-	if pointer_bob_tween and pointer_bob_tween.is_running():
-		pointer_bob_tween.kill()
-
-	var tween := create_tween()
-	tween.tween_property(
-		pointer,
-		"position",
-		target_position,
-		0.12
-	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	
-	tween.tween_callback(animate_pointer)
-
-	for i in range(options.size()):
-		if i == selected_option:
-			options[i].modulate = Color(1.0, 0.85, 0.5)
-		else:
-			options[i].modulate = Color.WHITE
-
-
-func confirm_selection() -> void:
-	match selected_option:
+func _on_menu_option_selected(index: int) -> void:
+	match index:
 		0:
 			Game.start_game()
 		1:

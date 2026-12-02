@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dh7jnfmi5a8c6" path="res://scripts/UI/game_over_screen.gd" id="1_k3wv6"]
 [ext_resource type="FontFile" uid="uid://1qqtaviv0niv" path="res://assets/fonts/Pixelify_Sans/PixelifySans-VariableFont_wght.ttf" id="1_yjf6n"]
 [ext_resource type="FontFile" uid="uid://mytkj34t7sh4" path="res://assets/fonts/karmatic-arcade/ka1.ttf" id="2_hff0f"]
+[ext_resource type="Script" uid="uid://4emvdxqmw6nl" path="res://scripts/UI/menu_controller.gd" id="4_2jbvo"]
 [ext_resource type="Texture2D" uid="uid://craxauqgyb0fa" path="res://assets/UI/cursors.png" id="4_tukgr"]
 [ext_resource type="Texture2D" uid="uid://c10gkxe0g66s" path="res://assets/UI/input_keys/KeyEnter.png" id="5_xvjw1"]
 [ext_resource type="Texture2D" uid="uid://pl8td31k6rif" path="res://assets/UI/input_keys/KeyDown.png" id="6_2jbvo"]
@@ -91,6 +92,9 @@ text = "They bounced back too hard!"
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+script = ExtResource("4_2jbvo")
+option_paths = Array[NodePath]([NodePath("Option1"), NodePath("Option2"), NodePath("Option3")])
+pointer_path = NodePath("Pointer")
 
 [node name="Option1" type="Label" parent="Menu" unique_id=1386681878]
 layout_mode = 1
@@ -147,11 +151,6 @@ offset_top = 52.0
 offset_right = 820.0
 offset_bottom = 92.0
 texture = SubResource("AtlasTexture_qt4na")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Menu" unique_id=326366221]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
 
 [node name="Guide" type="Control" parent="." unique_id=1043182448]
 layout_mode = 1
