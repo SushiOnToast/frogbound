@@ -20,7 +20,18 @@ func _ready() -> void:
 	damage_timer.one_shot = false
 	damage_timer.autostart = false
 	damage_timer.timeout.connect(_on_damage_timer_timeout)
+	
+	animated_sprite_2d.frame_changed.connect(_on_turn_frame_changed)
 
+func _on_turn_frame_changed() -> void:
+	if animated_sprite_2d.animation != "turn":
+		return
+
+	match animated_sprite_2d.frame:
+		1:
+			Sfx.play_turn(1)
+		2:
+			Sfx.play_turn(2)
 
 func _physics_process(delta: float) -> void:
 	if cutscene_freeze:

@@ -16,7 +16,10 @@ const SOUNDS := {
 	"heal": "res://assets/sfx/heal.wav",
 	"fall": "res://assets/sfx/death/fall.wav",
 	"float": "res://assets/sfx/death/float.wav",
-	"wake_up": "res://assets/sfx/wake_up.wav"
+	"wake_up": "res://assets/sfx/wake_up.wav",
+	"turn1": "res://assets/sfx/turn1.wav",
+	"turn2": "res://assets/sfx/turn2.wav",
+	"alert": "res://assets/sfx/alert.wav",
 }
 
 const TYPING_SOUNDS := [
@@ -115,3 +118,12 @@ func play_float() -> void:
 
 func play_wake_up() -> void:
 	play("wake_up")
+	
+func play_turn(option:=1) -> void:
+	if option == 1:
+		play("turn1")
+	else:
+		play("turn2")
+		
+func play_alert() -> void:
+	play("alert")

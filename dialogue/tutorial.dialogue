@@ -22,8 +22,10 @@ someone: The villagers have been complaining about [wave]strange noises[/wave] c
 someone: As the frog guardian, you're here to take care of these pests!
 freg: [wave]ughhhh[/wave], can't I just go home and eat sushi? 
 someone: shhhhh, speaking of pests...
+$> MusicManager.stop_music(0.1)
 $> pan_to("enemy")
 $> fighting_tutorial()
+$> MusicManager.play_fighting_music()
 someone: Look's like work's about to start, move your mouse in the direction you want to aim and click to shoot!
 $> pan_to("player")
 => fighting

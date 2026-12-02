@@ -195,7 +195,9 @@ func fighting_tutorial(part := 1):
 		lizard.animated_sprite_2d.play("turn")
 		await lizard.animated_sprite_2d.animation_finished
 		await get_tree().create_timer(0.2).timeout
+		Sfx.play_alert()
 		emote_character(lizard, "angry")
+		await get_tree().create_timer(0.5).timeout
 	elif part == 2:
 		var lizard = enemies.enemies[0]
 		emote_character(lizard)
