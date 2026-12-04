@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://4dguru0tsaex"]
+
+[ext_resource type="Texture2D" uid="uid://c10gkxe0g66s" path="res://assets/UI/input_keys/KeyEnter.png" id="1_lyyq3"]
+[ext_resource type="Texture2D" uid="uid://mydv51vo7dvv" path="res://assets/UI/input_keys/KeyLeft.png" id="2_5kpey"]
+[ext_resource type="Texture2D" uid="uid://dqq7gov56chah" path="res://assets/UI/input_keys/KeyRight.png" id="3_ldkf6"]
+[ext_resource type="Texture2D" uid="uid://pl8td31k6rif" path="res://assets/UI/input_keys/KeyDown.png" id="4_g66ks"]
+[ext_resource type="Texture2D" uid="uid://q8cm0d6obf7t" path="res://assets/UI/input_keys/KeyUp.png" id="5_kq251"]
+[ext_resource type="FontFile" uid="uid://b6ks6ers784g2" path="res://assets/fonts/Pixelify_Sans/static/PixelifySans-Regular.ttf" id="6_hecx1"]
+
+[node name="GuidePause" type="Control" unique_id=252178991]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -246.00006
+offset_top = -128.0
+offset_right = -10.333252
+offset_bottom = 0.666626
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.75, 0.75)
+
+[node name="KeyEnter" type="TextureRect" parent="." unique_id=1686560045]
+layout_mode = 0
+offset_left = 201.0
+offset_top = 40.0
+offset_right = 241.0
+offset_bottom = 80.0
+texture = ExtResource("1_lyyq3")
+
+[node name="KeyLeft" type="TextureRect" parent="." unique_id=1726507042]
+layout_mode = 0
+offset_left = -42.666588
+offset_top = 40.0
+offset_right = -2.6665878
+offset_bottom = 80.0
+texture = ExtResource("2_5kpey")
+
+[node name="KeyRight" type="TextureRect" parent="." unique_id=1759153853]
+layout_mode = 0
+offset_left = 0.00012207031
+offset_top = 40.0
+offset_right = 40.000122
+offset_bottom = 80.0
+texture = ExtResource("3_ldkf6")
+
+[node name="KeyDown" type="TextureRect" parent="." unique_id=1591234275]
+layout_mode = 0
+offset_left = 115.0
+offset_top = 40.0
+offset_right = 155.0
+offset_bottom = 80.0
+texture = ExtResource("4_g66ks")
+
+[node name="KeyUp" type="TextureRect" parent="." unique_id=1913183468]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 40.0
+offset_right = 112.0
+offset_bottom = 80.0
+texture = ExtResource("5_kq251")
+
+[node name="Label" type="Label" parent="." unique_id=1699518674]
+layout_mode = 0
+offset_left = 79.0
+offset_top = 80.0
+offset_right = 148.0
+offset_bottom = 108.0
+theme_override_fonts/font = ExtResource("6_hecx1")
+theme_override_font_sizes/font_size = 22
+text = "Select"
+
+[node name="Label3" type="Label" parent="." unique_id=584785056]
+layout_mode = 0
+offset_left = -19.667847
+offset_top = 80.0
+offset_right = 49.332153
+offset_bottom = 108.0
+theme_override_fonts/font = ExtResource("6_hecx1")
+theme_override_font_sizes/font_size = 22
+text = "+/-"
+
+[node name="Label2" type="Label" parent="." unique_id=746553789]
+layout_mode = 0
+offset_left = 177.0
+offset_top = 80.0
+offset_right = 258.0
+offset_bottom = 108.0
+theme_override_fonts/font = ExtResource("6_hecx1")
+theme_override_font_sizes/font_size = 22
+text = "Confirm"

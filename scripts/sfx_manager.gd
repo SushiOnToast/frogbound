@@ -43,6 +43,7 @@ func _ready() -> void:
 	for i in POOL_SIZE:
 		var player := AudioStreamPlayer.new()
 		player.volume_db = -6.0
+		player.bus = "SFX"
 		add_child(player)
 		_players.append(player)
 	for path in TYPING_SOUNDS:

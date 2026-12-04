@@ -50,6 +50,7 @@ var _pause_layer: CanvasLayer = null
 
 func _ready() -> void:
 	# The manager shuodl keep receiving input while the tree is paused otherwise esc wouldnt unpause the game
+	Settings.load_settings()
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_crosshair_big = _make_big_crosshair()
 	_load_high_score()
