@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://c6kwpajspnjaf"
+path="res://.godot/imported/boss_spawn.dialogue-97dc950dcd1a14038e3b97c558176111.tres"
+
+[deps]
+
+source_file="res://dialogue/boss_spawn.dialogue"
+dest_files=["res://.godot/imported/boss_spawn.dialogue-97dc950dcd1a14038e3b97c558176111.tres"]
+
+[params]
+
+defaults=true

@@ -28,6 +28,8 @@ func start_next_wave() -> void:
 		return
 	between_waves = false
 	var wave_number := Game.next_wave()
+	if wave_number == 5:
+		await play_boss_cutscene()
 	if not is_inside_tree() or Game.state != Game.State.PLAYING:
 		await _wait_until_playing()
 		if not is_inside_tree():
@@ -109,3 +111,17 @@ func _on_player_died() -> void:
 		projectile.queue_free()
 	
 	alive = 0
+	
+func play_boss_cutscene() -> void:
+	Game.cutscene_playing = true
+
+	var dialogue = load("res://dialogue/boss_spawn.dialogue")
+	var balloon = DialogueManager.show_dialogue_balloon(
+		dialogue,
+		"start",
+		[self]
+	)
+
+	await balloon.tree_exited
+
+	Game.cutscene_playing = false
