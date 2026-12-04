@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://44qb5hwl1g62"]
+[gd_scene format=3 uid="uid://dvtky0braswbo"]
 
 [ext_resource type="Script" uid="uid://crvdqyiq20g1h" path="res://scripts/UI/pause_screen.gd" id="1_pause"]
 [ext_resource type="Texture2D" uid="uid://ccunx7aicb7mv" path="res://assets/UI/Idle40x40.png" id="2_bdp6l"]

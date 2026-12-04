@@ -99,11 +99,10 @@ func pan_to(obj: String):
 			switch_cutscene_cam()
 
 func pan_to_target(target: Node2D):
-	if not target:
+	if not is_instance_valid(target):
 		return
-	
+
 	enemies.visible = true
-	
 	switch_cutscene_cam(false)
 
 	active_tween = create_tween()
@@ -114,10 +113,14 @@ func pan_to_target(target: Node2D):
 		1.5
 	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
-	await active_tween.finished		
+	await active_tween.finished
 
 func pan_to_bossfrog() -> void:
 	var bossfrog: Node2D
+
+	enemies.enemies = enemies.enemies.filter(
+		func(enemy): return is_instance_valid(enemy)
+	)
 
 	if enemies.enemies.is_empty():
 		var spawn_position = Vector2(
@@ -127,6 +130,10 @@ func pan_to_bossfrog() -> void:
 
 		bossfrog = bossfrog_scene.instantiate()
 		enemies.add_child(bossfrog)
+		bossfrog.tree_exiting.connect(
+			func(): enemies.enemies.erase(bossfrog),
+			CONNECT_ONE_SHOT
+		)
 
 		bossfrog.global_position = to_global(spawn_position)
 		bossfrog.animated_sprite_2d.play("idle")
@@ -187,6 +194,10 @@ func spawn_lizard_gang() -> Node2D:
 		var lizard = lizard_scene.instantiate()
 
 		enemies.add_child(lizard)
+		lizard.tree_exiting.connect(
+			func(): enemies.enemies.erase(lizard),
+			CONNECT_ONE_SHOT
+		)
 
 		lizard.global_position = to_global(spawn_position + offsets[i])
 		lizard.animated_sprite_2d.play("idle_down")
@@ -213,6 +224,10 @@ func reset_fighting_tutorial():
 	
 	var lizard = lizard_scene.instantiate()
 	enemies.add_child(lizard)
+	lizard.tree_exiting.connect(
+			func(): enemies.enemies.erase(lizard),
+			CONNECT_ONE_SHOT
+		)
 	lizard.animated_sprite_2d.play("idle_down")
 	lizard.cutscene_freeze = true
 	lizard.global_position = lizard_original_pos
