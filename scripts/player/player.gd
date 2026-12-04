@@ -33,6 +33,7 @@ var _displayed_health: float = MAX_HEALTH
 var _hearts: Array[TextureRect] = []
 
 func _ready() -> void:
+	z_index = 0
 	add_to_group("player")
 	_build_hearts()
 	_update_health_ui()
@@ -227,6 +228,7 @@ func play_death_animation() -> void:
 
 func die() -> void:
 	player_died.emit()
+	z_index = 1
 	if not Game.cutscene_playing:
 		Game.game_over()
 		

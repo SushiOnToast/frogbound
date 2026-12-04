@@ -109,7 +109,7 @@ func spotlight_player(above: bool):
 	if above:
 		map.modulate = Color.BLACK
 	else:
-		active_tween = create_tween()
+		active_tween = create_tween().set_parallel()
 		active_tween.tween_property(map, "modulate", Color.WHITE, 0.2)
 		await active_tween.finished
 		
@@ -199,6 +199,7 @@ func fighting_tutorial(part := 1):
 		emote_character(lizard, "angry")
 		await get_tree().create_timer(0.5).timeout
 	elif part == 2:
+		player.z_index = 0
 		var lizard = enemies.enemies[0]
 		emote_character(lizard)
 

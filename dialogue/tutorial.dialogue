@@ -31,6 +31,7 @@ $> pan_to("player")
 => fighting
 
 ~ fighting
+$> MusicManager.play_fighting_music()
 $> fighting_tutorial(2)
 $> player.show_health(false)
 freg: Whew, seems like a relatively easy job, wonder why there were so many complaints

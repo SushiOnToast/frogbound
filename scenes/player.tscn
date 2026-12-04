@@ -203,7 +203,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8xefu"]
-size = Vector2(11, 12)
+size = Vector2(11, 7)
 
 [node name="Player" type="CharacterBody2D" unique_id=1404794937]
 collision_layer = 2
@@ -216,7 +216,7 @@ animation = &"idle_down"
 autoplay = "idle_down"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1749427081]
-position = Vector2(-0.5, 1)
+position = Vector2(-0.5, 3.5)
 shape = SubResource("RectangleShape2D_8xefu")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2010151468]
