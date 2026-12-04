@@ -19,6 +19,9 @@ const MINIBOSS := {
 	"points": 9000,
 }
 
+const CROSSHAIR := preload("res://assets/UI/cursor.png")
+var _crosshair_big: Texture2D
+
 const LEVEL_SCENE := "res://scenes/level.tscn"
 const MENU_SCENE := "res://scenes/UI/menu_screen.tscn"
 const GAME_OVER_SCENE := "res://scenes/UI/game_over_screen.tscn"
@@ -39,11 +42,13 @@ var is_new_high_score := false
 const DEFAULT_SPEED := 100.0
 const DEFAULT_HEALTH := 30.0
 
+
 var _pause_layer: CanvasLayer = null
 
 func _ready() -> void:
 	# The manager shuodl keep receiving input while the tree is paused otherwise esc wouldnt unpause the game
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	_crosshair_big = _make_big_crosshair()
 	_load_high_score()
 
 
@@ -66,6 +71,7 @@ func start_game() -> void:
 	reset()
 	_free_pause_overlay()
 	get_tree().paused = false
+	Input.set_custom_mouse_cursor(_crosshair_big, Input.CURSOR_ARROW, Vector2(24, 24))
 	_set_state(State.PLAYING)
 	await Transition.change_scene(LEVEL_SCENE)
 
@@ -116,6 +122,7 @@ func game_over() -> void:
 func to_menu() -> void:
 	_free_pause_overlay()
 	get_tree().paused = false
+	Input.set_custom_mouse_cursor(null)
 	_set_state(State.MENU)
 	await Transition.change_scene(MENU_SCENE)
 
@@ -219,12 +226,27 @@ func build_wave(w: int) -> Array[String]:
 	queue.shuffle()
 	return queue
 	
+const SAVE_KEY := "frogbound_high_score"
+
 func _load_high_score() -> void:
-	if not FileAccess.file_exists(HIGH_SCORE_PATH):
-		return
-	var file:= FileAccess.open(HIGH_SCORE_PATH, FileAccess.READ)
-	high_score = int(file.get_as_text().strip_edges())
-	
+	if OS.has_feature("web"):
+		var value = JavaScriptBridge.eval("localStorage.getItem('" + SAVE_KEY + "')")
+		if value != null:
+			high_score = int(value)
+	elif FileAccess.file_exists(HIGH_SCORE_PATH):
+		var file := FileAccess.open(HIGH_SCORE_PATH, FileAccess.READ)
+		if file != null:
+			high_score = int(file.get_as_text().strip_edges())
+
 func _save_high_score() -> void:
-	var file := FileAccess.open(HIGH_SCORE_PATH, FileAccess.WRITE)
-	file.store_string(str(high_score))
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("localStorage.setItem('" + SAVE_KEY + "', '" + str(high_score) + "')")
+	else:
+		var file := FileAccess.open(HIGH_SCORE_PATH, FileAccess.WRITE)
+		if file != null:
+			file.store_string(str(high_score))
+	
+func _make_big_crosshair() -> Texture2D:
+	var img: Image = CROSSHAIR.get_image()
+	img.resize(48, 48, Image.INTERPOLATE_NEAREST)
+	return ImageTexture.create_from_image(img)

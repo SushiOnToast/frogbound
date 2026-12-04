@@ -149,7 +149,7 @@ func die() -> void:
 	queue_free()
 
 func _spawn_health_pack() -> void:
-	if randf() >= 0.6:
+	if randf() >= 0.8:
 		return
 	var pack = load("res://scenes/miscellaenous/health_pack.tscn").instantiate()
 	pack.global_position = global_position
