@@ -1,12 +1,12 @@
-[gd_scene format=3 uid="uid://dvtky0braswbo"]
+[gd_scene format=3 uid="uid://44qb5hwl1g62"]
 
 [ext_resource type="Script" uid="uid://crvdqyiq20g1h" path="res://scripts/UI/pause_screen.gd" id="1_pause"]
 [ext_resource type="Texture2D" uid="uid://ccunx7aicb7mv" path="res://assets/UI/Idle40x40.png" id="2_bdp6l"]
 [ext_resource type="FontFile" uid="uid://mytkj34t7sh4" path="res://assets/fonts/karmatic-arcade/ka1.ttf" id="2_pause"]
 [ext_resource type="FontFile" uid="uid://1qqtaviv0niv" path="res://assets/fonts/Pixelify_Sans/PixelifySans-VariableFont_wght.ttf" id="3_pause"]
 [ext_resource type="Script" uid="uid://4emvdxqmw6nl" path="res://scripts/UI/menu_controller.gd" id="4_thj4g"]
-[ext_resource type="PackedScene" uid="uid://bu3mmf2s3xfv6" path="res://scenes/UI/guide.tscn" id="5_rq7uk"]
 [ext_resource type="Texture2D" uid="uid://craxauqgyb0fa" path="res://assets/UI/cursors.png" id="5_thj4g"]
+[ext_resource type="PackedScene" uid="uid://4dguru0tsaex" path="res://scenes/UI/guide_pause.tscn" id="7_thj4g"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6inuj"]
 atlas = ExtResource("2_bdp6l")
@@ -104,7 +104,7 @@ anchors_preset = 0
 offset_right = 181.0
 offset_bottom = 184.0
 script = ExtResource("4_thj4g")
-option_paths = Array[NodePath]([NodePath("Resume"), NodePath("Restart"), NodePath("Go To Menu"), NodePath("Quit Game")])
+option_paths = Array[NodePath]([NodePath("Resume"), NodePath("Restart"), NodePath("Go To Menu"), NodePath("Quit Game"), NodePath("Settings")])
 pointer_path = NodePath("Pointer")
 pointer_side = 1
 
@@ -152,6 +152,17 @@ theme_override_fonts/font = ExtResource("3_pause")
 theme_override_font_sizes/font_size = 35
 text = "Quit Game"
 
+[node name="Settings" type="Label" parent="Menu" unique_id=1350764871]
+layout_mode = 0
+offset_left = 101.0
+offset_top = 408.0
+offset_right = 282.0
+offset_bottom = 451.0
+theme_override_colors/font_color = Color(0.6784314, 0.7372549, 0.22745098, 1)
+theme_override_fonts/font = ExtResource("3_pause")
+theme_override_font_sizes/font_size = 35
+text = "Settings"
+
 [node name="Pointer" type="TextureRect" parent="Menu" unique_id=87181349]
 layout_mode = 0
 offset_left = 266.0
@@ -160,13 +171,82 @@ offset_right = 306.0
 offset_bottom = 282.0
 texture = SubResource("AtlasTexture_11xym")
 
-[node name="Guide" parent="." unique_id=252178991 instance=ExtResource("5_rq7uk")]
+[node name="SettingsMenu" type="Control" parent="." unique_id=258827063]
+visible = false
+anchors_preset = 0
+offset_right = 181.0
+offset_bottom = 184.0
+script = ExtResource("4_thj4g")
+option_paths = Array[NodePath]([NodePath("MusicLabel"), NodePath("SfxLabel"), NodePath("MusicMuteLabel"), NodePath("SfxMuteLabel"), NodePath("BackLabel")])
+pointer_path = NodePath("Pointer")
+pointer_side = 1
+
+[node name="MusicLabel" type="Label" parent="SettingsMenu" unique_id=920641988]
+layout_mode = 0
+offset_left = 101.0
+offset_top = 215.0
+offset_right = 282.0
+offset_bottom = 258.0
+theme_override_colors/font_color = Color(0.6784314, 0.7372549, 0.22745098, 1)
+theme_override_fonts/font = ExtResource("3_pause")
+theme_override_font_sizes/font_size = 35
+text = "Music: 100%"
+
+[node name="SfxLabel" type="Label" parent="SettingsMenu" unique_id=34734371]
+layout_mode = 0
+offset_left = 101.0
+offset_top = 262.0
+offset_right = 282.0
+offset_bottom = 305.0
+theme_override_colors/font_color = Color(0.6784314, 0.7372549, 0.22745098, 1)
+theme_override_fonts/font = ExtResource("3_pause")
+theme_override_font_sizes/font_size = 35
+text = "SFX: 100%"
+
+[node name="MusicMuteLabel" type="Label" parent="SettingsMenu" unique_id=1142608217]
+layout_mode = 0
+offset_left = 101.0
+offset_top = 309.0
+offset_right = 282.0
+offset_bottom = 352.0
+theme_override_colors/font_color = Color(0.6784314, 0.7372549, 0.22745098, 1)
+theme_override_fonts/font = ExtResource("3_pause")
+theme_override_font_sizes/font_size = 35
+text = "Mute Music: Off"
+
+[node name="SfxMuteLabel" type="Label" parent="SettingsMenu" unique_id=752913814]
+layout_mode = 0
+offset_left = 101.0
+offset_top = 356.0
+offset_right = 282.0
+offset_bottom = 399.0
+theme_override_colors/font_color = Color(0.6784314, 0.7372549, 0.22745098, 1)
+theme_override_fonts/font = ExtResource("3_pause")
+theme_override_font_sizes/font_size = 35
+text = "Mute SFX: Off"
+
+[node name="BackLabel" type="Label" parent="SettingsMenu" unique_id=1232049967]
+layout_mode = 0
+offset_left = 101.0
+offset_top = 408.0
+offset_right = 282.0
+offset_bottom = 451.0
+theme_override_colors/font_color = Color(0.6784314, 0.7372549, 0.22745098, 1)
+theme_override_fonts/font = ExtResource("3_pause")
+theme_override_font_sizes/font_size = 35
+text = "Back"
+
+[node name="Pointer" type="TextureRect" parent="SettingsMenu" unique_id=183907204]
+layout_mode = 0
+offset_left = 266.0
+offset_top = 242.0
+offset_right = 306.0
+offset_bottom = 282.0
+texture = SubResource("AtlasTexture_11xym")
+
+[node name="GuidePause" parent="." unique_id=252178991 instance=ExtResource("7_thj4g")]
 layout_mode = 1
-anchors_preset = 2
-anchor_left = 0.0
-anchor_right = 0.0
-offset_left = 46.0
-offset_top = -128.66663
-offset_right = 281.6668
-offset_bottom = 0.0
-grow_horizontal = 1
+offset_left = -1017.0
+offset_top = -136.0
+offset_right = -781.33325
+offset_bottom = -7.333374

@@ -6,3 +6,4 @@
 script = ExtResource("1_tn5dr")
 
 [node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=732634995]
+bus = &"Music"
