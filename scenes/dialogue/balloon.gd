@@ -79,6 +79,40 @@ var mutation_cooldown: Timer = Timer.new()
 ## Indicator to show that player can progress dialogue.
 @onready var progress: TextureRect = %Progress
 
+# dialogue resources
+const CHARACTER_PORTRAITS = {
+	"freg": preload("res://assets/dialogue/facesets/freg.png"),
+	"bossfrog": preload("res://assets/dialogue/facesets/bossfrog.png"),
+	"someone": preload("res://assets/dialogue/facesets/someone.png"),
+}
+
+const CHARACTER_SOUNDS = {
+	"freg": [
+		preload("res://assets/dialogue/talk_sounds/freg/blip_01.wav"),
+		preload("res://assets/dialogue/talk_sounds/freg/blip_02.wav"),
+		preload("res://assets/dialogue/talk_sounds/freg/blip_03.wav"),
+		preload("res://assets/dialogue/talk_sounds/freg/blip_04.wav"),
+		preload("res://assets/dialogue/talk_sounds/freg/blip_05.wav"),
+		preload("res://assets/dialogue/talk_sounds/freg/blip_06.wav"),
+	],
+	"bossfrog": [
+		preload("res://assets/dialogue/talk_sounds/bossfrog/blip_01.wav"),
+		preload("res://assets/dialogue/talk_sounds/bossfrog/blip_02.wav"),
+		preload("res://assets/dialogue/talk_sounds/bossfrog/blip_03.wav"),
+		preload("res://assets/dialogue/talk_sounds/bossfrog/blip_04.wav"),
+		preload("res://assets/dialogue/talk_sounds/bossfrog/blip_05.wav"),
+		preload("res://assets/dialogue/talk_sounds/bossfrog/blip_06.wav"),
+	],
+	"someone": [
+		preload("res://assets/dialogue/talk_sounds/someone/blip_01.wav"),
+		preload("res://assets/dialogue/talk_sounds/someone/blip_02.wav"),
+		preload("res://assets/dialogue/talk_sounds/someone/blip_03.wav"),
+		preload("res://assets/dialogue/talk_sounds/someone/blip_04.wav"),
+		preload("res://assets/dialogue/talk_sounds/someone/blip_05.wav"),
+		preload("res://assets/dialogue/talk_sounds/someone/blip_06.wav"),
+	],
+}
+
 func _ready() -> void:
 	balloon.hide()
 	Engine.get_singleton("DialogueManager").mutated.connect(_on_mutated)
@@ -138,25 +172,9 @@ func load_character_sounds(character: String) -> void:
 	characters_since_blip = 0
 	next_blip_at = randi_range(2, 3)
 
-	var folder_path := "res://assets/dialogue/talk_sounds/%s/" % character
-
-	var dir := DirAccess.open(folder_path)
-	if dir == null:
-		return
-
-	dir.list_dir_begin()
-
-	var file_name := dir.get_next()
-
-	while file_name != "":
-		if not dir.current_is_dir() and file_name.get_extension().to_lower() in ["wav", "ogg", "mp3"]:
-			var sound := load(folder_path + file_name) as AudioStream
-			if sound:
-				character_sounds.append(sound)
-
-		file_name = dir.get_next()
-
-	dir.list_dir_end()
+	if CHARACTER_SOUNDS.has(character):
+		for sound in CHARACTER_SOUNDS[character]:
+			character_sounds.append(sound)
 	
 func play_character_blip(letter: String) -> void:
 	if character_sounds.is_empty():
@@ -191,12 +209,9 @@ func apply_dialogue_line() -> void:
 
 	character_label.visible = not dialogue_line.character.is_empty()
 	character_label.text = tr(dialogue_line.character, "dialogue")
+	
 	var character_string = dialogue_line.character.replace(" ", "").to_lower()
-	var portrait_path = "res://assets/dialogue/facesets/%s.png" % character_string
-	if FileAccess.file_exists(portrait_path):
-		portrait.texture = load(portrait_path) 
-	else:
-		portrait.texture = null
+	portrait.texture = CHARACTER_PORTRAITS.get(character_string, null)
 		
 	load_character_sounds(character_string)
 
