@@ -28,7 +28,10 @@ const GAME_OVER_SCENE := "res://scenes/UI/game_over_screen.tscn"
 const PAUSE_SCREEN_SCENE := "res://scenes/UI/pause_screen.tscn"
 
 # cutscne management
-var cutscene_playing := false
+var cutscene_playing := false:
+	set(value):
+		cutscene_playing = value
+		_update_cursor()
 var tutorial_complete := false
 
 var wave := 0
@@ -65,13 +68,13 @@ func _set_state(new_state: State) -> void:
 		return
 	state = new_state
 	state_changed.emit(state)
+	_update_cursor()
 
 
 func start_game() -> void:
 	reset()
 	_free_pause_overlay()
 	get_tree().paused = false
-	Input.set_custom_mouse_cursor(_crosshair_big, Input.CURSOR_ARROW, Vector2(24, 24))
 	_set_state(State.PLAYING)
 	await Transition.change_scene(LEVEL_SCENE)
 
@@ -122,7 +125,6 @@ func game_over() -> void:
 func to_menu() -> void:
 	_free_pause_overlay()
 	get_tree().paused = false
-	Input.set_custom_mouse_cursor(null)
 	_set_state(State.MENU)
 	await Transition.change_scene(MENU_SCENE)
 
@@ -250,3 +252,9 @@ func _make_big_crosshair() -> Texture2D:
 	var img: Image = CROSSHAIR.get_image()
 	img.resize(48, 48, Image.INTERPOLATE_NEAREST)
 	return ImageTexture.create_from_image(img)
+
+func _update_cursor() -> void:
+	if state == State.PLAYING and not cutscene_playing and _crosshair_big != null:
+		Input.set_custom_mouse_cursor(_crosshair_big, Input.CURSOR_ARROW, Vector2(24, 24))
+	else:
+		Input.set_custom_mouse_cursor(null)
