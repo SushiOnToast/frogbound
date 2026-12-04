@@ -52,17 +52,18 @@ func _on_wave_changed(new_wave: int) -> void:
 	_tween.tween_property(wave_label, "scale", _home_scale, 0.5) \
 		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 
-func _on_level_start_cutscene() -> void:
+func _on_level_start_cutscene(start:=true) -> void:
 	wave_label.hide()
 	score_label.hide()
-	#instructions.hide()
-	skip_tutorial_button.show()
+	if start:
+		skip_tutorial_button.show()
 
-func _on_level_end_cutscene() -> void:
+func _on_level_end_cutscene(start:=true) -> void:
 	wave_label.show()
 	score_label.show()
-	#instructions.show()
 	skip_tutorial_button.hide()
 	await Transition.open()
-	MusicManager.play_gameplay_music()
-	start_game.emit()
+	if start:
+		MusicManager.play_gameplay_music()
+		start_game.emit()
+		

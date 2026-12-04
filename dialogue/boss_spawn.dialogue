@@ -1,6 +1,10 @@
 ~ start
-freg: Whew, I could this all day!
+freg: Whew, I could do this all day!
+$> pan_to_bossfrog()
 Boss Frog: [shake]Ribbit.[/shake]
+$> pan_to("player")
 freg: ...
 freg: No one told me about this...
+$> MusicManager.play_gameplay_music()
+$> manage_end_cutscene(false)
 => END

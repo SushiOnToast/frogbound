@@ -6,12 +6,16 @@ signal end_cutscene
 @export var lizard_scene: PackedScene
 @export var lizard_spawn_area := Rect2(100, 100, 500, 300)
 
+@export var bossfrog_scene: PackedScene
+
 @onready var canvas_layer: CanvasLayer = $CanvasLayer
 @onready var player: CharacterBody2D = $Player
 @onready var map: Node2D = $map
 @onready var cutscene_camera: Camera2D = $CutsceneCamera
 @onready var player_camera: Camera2D = $Player/Camera2D
 @onready var enemies: Node2D = $Enemies
+@onready var wave_manager: Node = $WaveManager
+
 
 var dialogue_balloon: Node
 
@@ -28,6 +32,9 @@ func _ready() -> void:
 	player_original_pos = player.global_position
 	lizard_original_pos = enemies.enemies[0].global_position
 	player.player_died.connect(_on_player_died)
+	
+	wave_manager.boss_cutscene_start.connect(_on_boss_cutscene_start)
+	
 	if not Game.tutorial_complete:
 		MusicManager.stop_music(0.5)
 		start_tutorial()
@@ -35,6 +42,7 @@ func _ready() -> void:
 		end_cutscene.emit()
 	
 func start_tutorial():
+	cutscene_finished = false
 	Game.cutscene_playing = true
 	lock_player()
 	enemies.visible = false
@@ -73,6 +81,7 @@ func pan_to(obj: String):
 		enemies.visible = true
 		target = enemies.enemies[0] if len(enemies.enemies) > 0 else null
 		
+	
 	if target:
 		if obj == "enemy":
 			switch_cutscene_cam(false)
@@ -92,7 +101,9 @@ func pan_to(obj: String):
 func pan_to_target(target: Node2D):
 	if not target:
 		return
-
+	
+	enemies.visible = true
+	
 	switch_cutscene_cam(false)
 
 	active_tween = create_tween()
@@ -104,6 +115,28 @@ func pan_to_target(target: Node2D):
 	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 	await active_tween.finished		
+
+func pan_to_bossfrog() -> void:
+	var bossfrog: Node2D
+
+	if enemies.enemies.is_empty():
+		var spawn_position = Vector2(
+			randf_range(lizard_spawn_area.position.x, lizard_spawn_area.end.x),
+			randf_range(lizard_spawn_area.position.y, lizard_spawn_area.end.y)
+		)
+
+		bossfrog = bossfrog_scene.instantiate()
+		enemies.add_child(bossfrog)
+
+		bossfrog.global_position = to_global(spawn_position)
+		bossfrog.animated_sprite_2d.play("idle")
+		bossfrog.cutscene_freeze = true
+
+		enemies.enemies.append(bossfrog)
+	else:
+		bossfrog = enemies.enemies[0]
+
+	await pan_to_target(bossfrog)
 
 func spotlight_player(above: bool):
 	if above:
@@ -235,38 +268,41 @@ func fighting_tutorial(part := 1):
 func _on_dialogue_ended(_resource: DialogueResource) -> void:
 	manage_end_cutscene()
 
-func manage_end_cutscene():
-	await Transition.close()	
-	if is_instance_valid(dialogue_balloon):
-		dialogue_balloon.dialogue_line = null
-	
+func manage_end_cutscene(start := true) -> void:
 	if cutscene_finished:
 		return
-		
+
 	cutscene_finished = true
-	
+
+	await Transition.close()
+
+	if is_instance_valid(dialogue_balloon):
+		dialogue_balloon.dialogue_line = null
+
 	if active_tween and active_tween.is_running():
 		active_tween.kill()
-	
+
 	player.cutscene_freeze = false
-	player.heal(100)
 	player.perm_direction = Vector2.DOWN
 	player.animate_sprite("idle", Vector2.DOWN)
 	player.show_health()
-	
+
 	for enemy in enemies.get_children():
 		enemy.queue_free()
 	enemies.enemies.clear()
-	
+
 	get_tree().call_group("emotes", "set_emote")
-	
+
 	switch_cutscene_cam()
 	map.modulate = Color.WHITE
-	
+
 	Game.cutscene_playing = false
-	Game.tutorial_complete = true
 	
-	end_cutscene.emit()
+	if start:
+		player.heal(100)
+		Game.tutorial_complete = true
+
+	end_cutscene.emit(start)
 
 
 func _on_skip_tutorial_button_pressed() -> void:
@@ -288,3 +324,10 @@ func _on_player_died() -> void:
 	else:
 		if is_instance_valid(dialogue_balloon):
 			dialogue_balloon.start(null, "dead", [self])
+
+func _on_boss_cutscene_start() -> void:
+	cutscene_finished = false
+	start_cutscene.emit(false)
+	lock_player()
+	player.show_health(false)
+	

@@ -1,5 +1,9 @@
 extends Node
 
+signal boss_cutscene_start
+
+@onready var level: Node2D = $".."
+
 @export var player: Node2D
 @export var projectileNode: Node2D
 
@@ -113,15 +117,18 @@ func _on_player_died() -> void:
 	alive = 0
 	
 func play_boss_cutscene() -> void:
+	boss_cutscene_start.emit()
 	Game.cutscene_playing = true
+	MusicManager.play_cutscene_music()
 
 	var dialogue = load("res://dialogue/boss_spawn.dialogue")
-	var balloon = DialogueManager.show_dialogue_balloon(
+
+	DialogueManager.show_dialogue_balloon(
 		dialogue,
 		"start",
-		[self]
+		[level, self]
 	)
 
-	await balloon.tree_exited
+	await level.end_cutscene
 
-	Game.cutscene_playing = false
+	Transition.open()

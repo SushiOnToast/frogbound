@@ -26,6 +26,9 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	if cutscene_freeze:
+		return
+		
 	if dying or hurt or state != State.CHASE or not is_instance_valid(player):
 		velocity = Vector2.ZERO
 		return
