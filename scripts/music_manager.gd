@@ -85,10 +85,10 @@ func play_game_over_music() -> void:
 	play_music(GAME_OVER_MUSIC, 1.0, -6.0)
 
 func play_cutscene_music() -> void:
-	play_music(CUTSCENE_MUSIC, 0.1, -12.0)
+	play_music(CUTSCENE_MUSIC, 0.1)
 
 func play_fighting_music() -> void:
-	play_music(FIGHTING_MUSIC, 0.1, -12.0)
+	play_music(FIGHTING_MUSIC, 0.1)
 
 func play_pause_music() -> void:
 	if is_pause_music_playing:
